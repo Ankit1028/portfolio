@@ -13,6 +13,14 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        grotesk: ['Space Grotesk', 'sans-serif'],
+      },
+      boxShadow: {
+        'brutal': '8px 8px 0 hsl(var(--foreground))',
+        'brutal-sm': '4px 4px 0 hsl(var(--foreground))',
+        'brutal-lg': '12px 12px 0 hsl(var(--foreground))',
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
