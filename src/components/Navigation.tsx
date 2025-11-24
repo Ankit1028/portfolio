@@ -1,9 +1,12 @@
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { useState } from "react";
+import { useTheme } from "@/hooks/use-theme";
+import { motion } from "framer-motion";
 
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   const navItems = [
     { label: "Home", href: "#home" },
@@ -46,6 +49,14 @@ export const Navigation = () => {
                 {item.label}
               </button>
             ))}
+            <motion.button
+              whileTap={{ scale: 0.95 }}
+              onClick={toggleTheme}
+              className="p-2 border-4 border-foreground bg-accent text-accent-foreground shadow-brutal-sm hover:translate-y-1 hover:shadow-none transition-all"
+              aria-label="Toggle theme"
+            >
+              {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+            </motion.button>
             <Button
               onClick={scrollToContact}
               className="brutal-button bg-secondary hover:bg-secondary/90"
@@ -55,12 +66,22 @@ export const Navigation = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 border-4 border-foreground bg-primary shadow-brutal-sm"
-          >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          <div className="flex items-center gap-2 lg:hidden">
+            <motion.button
+              whileTap={{ scale: 0.95 }}
+              onClick={toggleTheme}
+              className="p-2 border-4 border-foreground bg-accent text-accent-foreground shadow-brutal-sm"
+              aria-label="Toggle theme"
+            >
+              {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+            </motion.button>
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="p-2 border-4 border-foreground bg-primary shadow-brutal-sm"
+            >
+              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Navigation */}

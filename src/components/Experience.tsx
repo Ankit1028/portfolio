@@ -1,4 +1,5 @@
 import { Briefcase, GraduationCap } from "lucide-react";
+import { motion } from "framer-motion";
 
 export const Experience = () => {
   const experiences = [
@@ -60,7 +61,14 @@ export const Experience = () => {
 
           <div className="space-y-8">
             {experiences.map((exp, index) => (
-              <div key={index} className="brutal-card bg-card p-6 hover:translate-x-2 transition-transform">
+              <motion.div 
+                key={index} 
+                className="brutal-card bg-card p-6 hover:translate-x-2 transition-transform"
+                initial={{ opacity: 0, x: -50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
                   <div>
                     <h3 className="text-2xl font-bold mb-1">{exp.role}</h3>
@@ -81,7 +89,7 @@ export const Experience = () => {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -95,7 +103,13 @@ export const Experience = () => {
             </span>
           </div>
 
-          <div className="brutal-card bg-primary p-8">
+          <motion.div 
+            className="brutal-card bg-primary p-8"
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
             <h3 className="text-3xl font-bold mb-2">{education.degree}</h3>
             <div className="text-xl font-semibold mb-4">{education.institution}</div>
             
@@ -124,7 +138,7 @@ export const Experience = () => {
                 ))}
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

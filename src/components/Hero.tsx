@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowDown } from "lucide-react";
 import heroImage from "@/assets/hero-illustration.jpg";
+import { motion } from "framer-motion";
 
 export const Hero = () => {
   const scrollToProjects = () => {
@@ -12,7 +13,12 @@ export const Hero = () => {
       <div className="max-w-7xl mx-auto w-full">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Text Content */}
-          <div className="space-y-8">
+          <motion.div 
+            className="space-y-8"
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+          >
             <div className="inline-block px-6 py-2 bg-primary border-4 border-foreground shadow-brutal-sm">
               <span className="text-sm font-bold uppercase tracking-wider">WELCOME TO MY WORLD ✨</span>
             </div>
@@ -55,10 +61,15 @@ export const Hero = () => {
                 </a>
               </Button>
             </div>
-          </div>
+          </motion.div>
 
           {/* Hero Image */}
-          <div className="relative">
+          <motion.div 
+            className="relative"
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
             <div className="brutal-card overflow-hidden">
               <img 
                 src={heroImage} 
@@ -66,7 +77,7 @@ export const Hero = () => {
                 className="w-full h-auto"
               />
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

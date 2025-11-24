@@ -1,5 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
 
 export const Projects = () => {
   const projects = [
@@ -51,7 +52,14 @@ export const Projects = () => {
 
         <div className="grid md:grid-cols-2 gap-8">
           {projects.map((project, index) => (
-            <div key={index} className="brutal-card bg-card p-0 overflow-hidden group">
+            <motion.div 
+              key={index} 
+              className="brutal-card bg-card p-0 overflow-hidden group"
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
               {/* Project Image Placeholder */}
               <div className={`h-48 ${project.color} flex items-center justify-center border-b-4 border-foreground`}>
                 <span className="text-4xl font-bold">{project.category}</span>
@@ -79,7 +87,7 @@ export const Projects = () => {
                   <ExternalLink className="ml-2 h-4 w-4" />
                 </Button>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

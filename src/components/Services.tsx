@@ -1,4 +1,5 @@
 import { Smartphone, Globe } from "lucide-react";
+import { motion } from "framer-motion";
 
 export const Services = () => {
   const services = [
@@ -36,16 +37,20 @@ export const Services = () => {
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
-              <div
+              <motion.div
                 key={index}
                 className={`brutal-card ${service.color} p-8 hover:translate-y-[-4px] transition-transform`}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
               >
                 <div className="inline-block p-4 bg-card border-4 border-foreground mb-6">
                   <Icon className="w-8 h-8" />
                 </div>
                 <h3 className="text-3xl font-bold mb-4">{service.title}</h3>
                 <p className="text-lg">{service.description}</p>
-              </div>
+              </motion.div>
             );
           })}
         </div>
