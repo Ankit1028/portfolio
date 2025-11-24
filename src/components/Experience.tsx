@@ -1,52 +1,8 @@
 import { Briefcase, GraduationCap } from "lucide-react";
 import { motion } from "framer-motion";
+import { EXPERIENCES, EDUCATION } from "@/constants/experience.constants";
 
 export const Experience = () => {
-  const experiences = [
-    {
-      role: "Software Developer",
-      company: "Novoinvent",
-      period: "June 2023 – Present",
-      description: "React Native development for iOS & Android, Firebase, Google Maps, background services",
-      highlights: [
-        "Developed cross-platform mobile applications",
-        "Integrated Firebase and Google Maps services",
-        "Implemented background services and push notifications",
-      ],
-    },
-    {
-      role: "Software Developer Intern",
-      company: "Novoinvent",
-      period: "Dec 2022 – May 2023",
-      description: "Cross-platform app features, API integration, scalable design",
-      highlights: [
-        "Built reusable UI components",
-        "Integrated RESTful APIs",
-        "Contributed to scalable architecture design",
-      ],
-    },
-    {
-      role: "Frontend Developer",
-      company: "AIST",
-      period: "Aug 2022 – Oct 2022",
-      description: "Responsive web UIs, Third-party integration with design consistency",
-      highlights: [
-        "Developed responsive web interfaces",
-        "Integrated third-party services",
-        "Maintained design system consistency",
-      ],
-    },
-  ];
-
-  const education = {
-    degree: "Bachelor of Technology in Information Technology",
-    institution: "University School of Information, Communication & Technology (USICT), GGSIPU",
-    period: "2019 – 2023",
-    location: "Delhi",
-    cgpa: "8.49",
-    courses: ["DSA", "OS", "DBMS", "SE", "CN", "Web Development"],
-  };
-
   return (
     <section className="py-20 px-4">
       <div className="max-w-7xl mx-auto">
@@ -60,14 +16,19 @@ export const Experience = () => {
           </div>
 
           <div className="space-y-8">
-            {experiences.map((exp, index) => (
+            {EXPERIENCES.map((exp, index) => (
               <motion.div 
                 key={index} 
-                className="brutal-card bg-card p-6 hover:translate-x-2 transition-transform"
+                className="brutal-card bg-card p-6"
                 initial={{ opacity: 0, x: -50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ 
+                  scale: 1.02,
+                  x: 8,
+                  transition: { duration: 0.3 }
+                }}
               >
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
                   <div>
@@ -109,26 +70,31 @@ export const Experience = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
+            whileHover={{ 
+              scale: 1.03,
+              y: -4,
+              transition: { duration: 0.3 }
+            }}
           >
-            <h3 className="text-3xl font-bold mb-2">{education.degree}</h3>
-            <div className="text-xl font-semibold mb-4">{education.institution}</div>
+            <h3 className="text-3xl font-bold mb-2">{EDUCATION.degree}</h3>
+            <div className="text-xl font-semibold mb-4">{EDUCATION.institution}</div>
             
             <div className="flex flex-wrap gap-4 mb-6">
               <span className="px-4 py-2 bg-card border-4 border-foreground font-bold">
-                {education.period}
+                {EDUCATION.period}
               </span>
               <span className="px-4 py-2 bg-card border-4 border-foreground font-bold">
-                {education.location}
+                {EDUCATION.location}
               </span>
               <span className="px-4 py-2 bg-secondary border-4 border-foreground font-bold">
-                CGPA: {education.cgpa}
+                CGPA: {EDUCATION.cgpa}
               </span>
             </div>
 
             <div>
               <div className="text-lg font-bold mb-3">Relevant Coursework:</div>
               <div className="flex flex-wrap gap-2">
-                {education.courses.map((course, index) => (
+                {EDUCATION.courses.map((course, index) => (
                   <span
                     key={index}
                     className="px-3 py-1 bg-card border-2 border-foreground font-bold text-sm"

@@ -1,73 +1,187 @@
-# Welcome to your Lovable project
+# Portfolio
 
-## Project info
+A modern, bold portfolio website built with a neobrutal design aesthetic. This portfolio showcases my work, skills, and experience as a software developer.
 
-**URL**: https://lovable.dev/projects/adc9e883-5be9-4147-9bf1-149c6487e666
+## About
 
-## How can I edit this code?
+**Name:** Ankit Maurya  
+**Role:** Software Developer
 
-There are several ways of editing your application.
+I specialize in creating stunning user interfaces and developing high-quality applications that stand out. With a passion for clean code and innovative solutions, I transform ideas into digital reality.
 
-**Use Lovable**
+## Features
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/adc9e883-5be9-4147-9bf1-149c6487e666) and start prompting.
+- 🎨 **Neobrutal Design** - Bold, modern UI with distinctive borders and shadows
+- 📱 **Responsive Layout** - Fully responsive design that works on all devices
+- ⚡ **Fast Performance** - Built with Vite for lightning-fast development and builds
+- 🎭 **Smooth Animations** - Powered by Framer Motion for engaging interactions
+- 🌓 **Theme Support** - Dark/light theme toggle
+- 📊 **Interactive Sections** - Hero, About, Skills, Projects, Experience, Services, and Contact
 
-Changes made via Lovable will be committed automatically to this repo.
+## Tech Stack
 
-**Use your preferred IDE**
+- **Framework:** React 18
+- **Language:** TypeScript
+- **Build Tool:** Vite
+- **Styling:** Tailwind CSS
+- **UI Components:** shadcn-ui (Radix UI)
+- **Animations:** Framer Motion
+- **Icons:** Lucide React, React Icons
+- **Routing:** React Router DOM
+- **Form Handling:** React Hook Form + Zod
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Prerequisites
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+Before you begin, ensure you have the following installed:
 
-Follow these steps:
+- **Node.js** (v18 or higher) - [Download Node.js](https://nodejs.org/)
+- **npm** or **bun** (comes with Node.js)
+
+> 💡 **Tip:** If you need to manage multiple Node.js versions, consider using [nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+
+## Installation
+
+1. **Clone the repository**
+
+   ```sh
+   git clone <YOUR_GIT_URL>
+   cd neobrutal-portfolio
+   ```
+
+2. **Install dependencies**
+   ```sh
+   npm install
+   ```
+   or if you're using bun:
+   ```sh
+   bun install
+   ```
+
+## Running the Project
+
+### Development Server
+
+Start the development server with hot-reload:
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+or with bun:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```sh
+bun run dev
+```
 
-**Use GitHub Codespaces**
+The application will be available at `http://localhost:5173` (or the next available port).
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### Build for Production
 
-## What technologies are used for this project?
+Create an optimized production build:
 
-This project is built with:
+```sh
+npm run build
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+The built files will be in the `dist` directory.
 
-## How can I deploy this project?
+### Preview Production Build
 
-Simply open [Lovable](https://lovable.dev/projects/adc9e883-5be9-4147-9bf1-149c6487e666) and click on Share -> Publish.
+Preview the production build locally:
 
-## Can I connect a custom domain to my Lovable project?
+```sh
+npm run preview
+```
 
-Yes, you can!
+### Development Build
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+Create a development build (useful for testing):
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+```sh
+npm run build:dev
+```
+
+### Linting
+
+Run ESLint to check for code quality issues:
+
+```sh
+npm run lint
+```
+
+## Project Structure
+
+```
+neobrutal-portfolio/
+├── public/              # Static assets
+├── src/
+│   ├── assets/         # Images and media files
+│   ├── components/     # React components
+│   │   ├── ui/         # shadcn-ui components
+│   │   └── ...         # Feature components
+│   ├── constants/      # Data constants
+│   ├── hooks/          # Custom React hooks
+│   ├── lib/            # Utility functions
+│   ├── pages/          # Page components
+│   ├── types/          # TypeScript type definitions
+│   ├── App.tsx         # Main app component
+│   ├── main.tsx        # Entry point
+│   └── index.css       # Global styles
+├── package.json        # Dependencies and scripts
+└── vite.config.ts      # Vite configuration
+```
+
+## Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run build:dev` - Build in development mode
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
+
+## Customization
+
+To customize the portfolio with your own information:
+
+1. **Personal Info:** Update `src/components/Hero.tsx` with your name and title
+2. **About Section:** Modify `src/constants/about.constants.ts`
+3. **Skills:** Edit `src/constants/skills.constants.ts`
+4. **Projects:** Update `src/constants/projects.constants.ts`
+5. **Experience:** Modify `src/constants/experience.constants.ts`
+6. **Contact:** Update contact form in `src/components/Contact.tsx`
+
+## Deployment
+
+### Using Vercel
+
+1. Push your code to GitHub
+2. Import your repository in [Vercel](https://vercel.com)
+3. Vercel will automatically detect Vite and configure the build settings
+4. Deploy!
+
+### Using Netlify
+
+1. Push your code to GitHub
+2. Import your repository in [Netlify](https://netlify.com)
+3. Set build command: `npm run build`
+4. Set publish directory: `dist`
+5. Deploy!
+
+### Using Other Platforms
+
+Any static hosting service that supports Node.js builds will work. Just ensure:
+
+- Build command: `npm run build`
+- Output directory: `dist`
+
+## License
+
+This project is private and personal.
+
+## Contact
+
+Feel free to reach out through the contact form on the portfolio or connect with me on social media.
+
+---
+
+Built with ❤️ by Ankit Maurya

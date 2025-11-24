@@ -51,15 +51,20 @@ export const Hero = () => {
                 My Projects
                 <ArrowDown className="ml-2 h-5 w-5" />
               </Button>
-              <Button 
-                asChild
-                variant="outline"
-                className="brutal-button bg-card hover:bg-muted px-8 py-6 text-lg"
+              <motion.div
+                whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
+                whileTap={{ scale: 0.95 }}
               >
-                <a href="/ankit-maurya-resume.txt" download>
-                  Download CV
-                </a>
-              </Button>
+                <Button 
+                  asChild
+                  variant="outline"
+                  className="brutal-button bg-card hover:bg-muted px-8 py-6 text-lg"
+                >
+                  <a href="/ankit-maurya-resume.txt" download>
+                    Download CV
+                  </a>
+                </Button>
+              </motion.div>
             </div>
           </motion.div>
 
@@ -69,6 +74,7 @@ export const Hero = () => {
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
+            whileHover={{ scale: 1.02, transition: { duration: 0.3 } }}
           >
             <div className="brutal-card overflow-hidden">
               <img 

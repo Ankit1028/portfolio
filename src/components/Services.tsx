@@ -1,22 +1,7 @@
-import { Smartphone, Globe } from "lucide-react";
 import { motion } from "framer-motion";
+import { SERVICES } from "@/constants/services.constants";
 
 export const Services = () => {
-  const services = [
-    {
-      icon: Smartphone,
-      title: "Mobile App Development",
-      description: "Crafting seamless and user-friendly mobile applications for iOS and Android platforms.",
-      color: "bg-primary",
-    },
-    {
-      icon: Globe,
-      title: "Web Development",
-      description: "Designing responsive and engaging websites tailored to user needs and modern standards.",
-      color: "bg-secondary",
-    },
-  ];
-
   return (
     <section className="py-20 px-4">
       <div className="max-w-7xl mx-auto">
@@ -34,20 +19,32 @@ export const Services = () => {
         </div>
 
         <div className="grid md:grid-cols-2 gap-8">
-          {services.map((service, index) => {
+          {SERVICES.map((service, index) => {
             const Icon = service.icon;
             return (
               <motion.div
                 key={index}
-                className={`brutal-card ${service.color} p-8 hover:translate-y-[-4px] transition-transform`}
+                className={`brutal-card ${service.color} p-8`}
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ 
+                  scale: 1.05,
+                  y: -8,
+                  transition: { duration: 0.3 }
+                }}
               >
-                <div className="inline-block p-4 bg-card border-4 border-foreground mb-6">
+                <motion.div
+                  className="inline-block p-4 bg-card border-4 border-foreground mb-6"
+                  whileHover={{ 
+                    rotate: [0, -10, 10, -10, 0],
+                    scale: 1.1,
+                    transition: { duration: 0.5 }
+                  }}
+                >
                   <Icon className="w-8 h-8" />
-                </div>
+                </motion.div>
                 <h3 className="text-3xl font-bold mb-4">{service.title}</h3>
                 <p className="text-lg">{service.description}</p>
               </motion.div>

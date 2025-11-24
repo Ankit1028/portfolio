@@ -1,39 +1,9 @@
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+import { PROJECTS } from "@/constants/projects.constants";
 
 export const Projects = () => {
-  const projects = [
-    {
-      title: "InventLife App",
-      description: "An essentials & medicine shopping app with full cart/order flow",
-      tech: ["React Native", "Redux", "Firebase"],
-      color: "bg-primary",
-      category: "React Native",
-    },
-    {
-      title: "BMobileGo – Recharge & Bill Pay App",
-      description: "Recharge utility app with secure payment flow",
-      tech: ["React Native", "Redux Toolkit", "Razorpay 3DS"],
-      color: "bg-secondary",
-      category: "React Native",
-    },
-    {
-      title: "PG Admin Panel",
-      description: "Full-stack PG/hostel booking dashboard",
-      tech: ["PHP", "MySQL", "React.js"],
-      color: "bg-accent",
-      category: "PHP",
-    },
-    {
-      title: "Caffeine Kraft",
-      description: "A modern coffee catalog cart app",
-      tech: ["React Native", "Expo", "Context API"],
-      color: "bg-primary",
-      category: "React Native",
-    },
-  ];
-
   return (
     <section id="projects" className="py-20 px-4 bg-muted">
       <div className="max-w-7xl mx-auto">
@@ -51,7 +21,7 @@ export const Projects = () => {
         </div>
 
         <div className="grid md:grid-cols-2 gap-8">
-          {projects.map((project, index) => (
+          {PROJECTS.map((project, index) => (
             <motion.div 
               key={index} 
               className="brutal-card bg-card p-0 overflow-hidden group"
@@ -59,6 +29,11 @@ export const Projects = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
+              whileHover={{ 
+                scale: 1.03,
+                y: -8,
+                transition: { duration: 0.3 }
+              }}
             >
               {/* Project Image Placeholder */}
               <div className={`h-48 ${project.color} flex items-center justify-center border-b-4 border-foreground`}>

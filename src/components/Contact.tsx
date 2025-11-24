@@ -5,15 +5,12 @@ import { Mail, Send } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
+import { INITIAL_CONTACT_FORM_DATA } from "@/constants/contact.constants";
+import type { ContactFormData } from "@/types/contact.types";
 
 export const Contact = () => {
   const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState<ContactFormData>(INITIAL_CONTACT_FORM_DATA);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -21,7 +18,7 @@ export const Contact = () => {
       title: "Message Sent! 🎉",
       description: "Thanks for reaching out! I'll get back to you soon.",
     });
-    setFormData({ name: "", email: "", subject: "", message: "" });
+    setFormData(INITIAL_CONTACT_FORM_DATA);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -66,6 +63,10 @@ export const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
+          whileHover={{ 
+            scale: 1.01,
+            transition: { duration: 0.3 }
+          }}
         >
           <div className="grid md:grid-cols-2 gap-6">
             <div>
