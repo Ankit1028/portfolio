@@ -68,22 +68,43 @@ All colors MUST be HSL.
   }
 
   .dark {
-    /* Dark mode not prioritized for neo-brutalism but kept functional */
-    --background: 0 0% 10%;
-    --foreground: 0 0% 100%;
-    --card: 0 0% 15%;
-    --card-foreground: 0 0% 100%;
-    --primary: 48 100% 61%;
+    /* Neo-Brutalism Dark Mode with Neon Colors */
+    --background: 0 0% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Neon Green Primary */
+    --primary: 120 100% 50%;
     --primary-foreground: 0 0% 0%;
-    --secondary: 187 100% 42%;
+
+    /* Electric Blue Secondary */
+    --secondary: 200 100% 50%;
     --secondary-foreground: 0 0% 0%;
-    --muted: 0 0% 20%;
+
+    --muted: 0 0% 18%;
     --muted-foreground: 0 0% 70%;
-    --accent: 334 100% 50%;
+
+    /* Hot Pink Accent (kept) */
+    --accent: 320 100% 60%;
     --accent-foreground: 0 0% 100%;
-    --border: 0 0% 100%;
-    --input: 0 0% 15%;
-    --ring: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* White borders for dark mode */
+    --border: 0 0% 98%;
+    --input: 0 0% 12%;
+    --ring: 0 0% 98%;
+    
+    /* Neon glow shadows for dark mode */
+    --shadow-brutal: 8px 8px 0 hsl(var(--primary) / 0.5);
+    --shadow-brutal-sm: 4px 4px 0 hsl(var(--primary) / 0.5);
+    --shadow-brutal-lg: 12px 12px 0 hsl(var(--primary) / 0.5);
   }
 }
 

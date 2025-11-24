@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 export const Skills = () => {
   const skillCategories = [
     {
@@ -73,7 +75,14 @@ export const Skills = () => {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skillCategories.map((category, index) => (
-            <div key={index} className="brutal-card bg-card p-6">
+            <motion.div 
+              key={index} 
+              className="brutal-card bg-card p-6"
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
               <div className={`inline-block px-4 py-2 ${category.color} border-4 border-foreground mb-6`}>
                 <h3 className="text-xl font-bold">{category.category}</h3>
               </div>
@@ -94,7 +103,7 @@ export const Skills = () => {
                   </div>
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

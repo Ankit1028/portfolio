@@ -4,6 +4,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Mail, Send } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { motion } from "framer-motion";
 
 export const Contact = () => {
   const { toast } = useToast();
@@ -33,7 +34,13 @@ export const Contact = () => {
   return (
     <section className="py-20 px-4">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-16">
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
           <div className="inline-block px-6 py-2 bg-secondary border-4 border-foreground shadow-brutal-sm mb-6">
             <span className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 justify-center">
               <Mail className="w-4 h-4" />
@@ -50,9 +57,16 @@ export const Contact = () => {
           <p className="text-xl">
             Have a project in mind or just want to say hello? Feel free to reach out!
           </p>
-        </div>
+        </motion.div>
 
-        <form onSubmit={handleSubmit} className="brutal-card bg-card p-8 space-y-6">
+        <motion.form 
+          onSubmit={handleSubmit} 
+          className="brutal-card bg-card p-8 space-y-6"
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
           <div className="grid md:grid-cols-2 gap-6">
             <div>
               <label htmlFor="name" className="block text-lg font-bold mb-2">
@@ -123,7 +137,7 @@ export const Contact = () => {
             Send Message
             <Send className="ml-2 h-5 w-5" />
           </Button>
-        </form>
+        </motion.form>
       </div>
     </section>
   );

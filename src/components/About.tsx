@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 export const About = () => {
   const skills = [
     "UI/UX Design & Prototyping",
@@ -12,7 +14,13 @@ export const About = () => {
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Content */}
-          <div className="space-y-6">
+          <motion.div 
+            className="space-y-6"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
             <div className="inline-block px-6 py-2 bg-secondary border-4 border-foreground shadow-brutal-sm">
               <span className="text-sm font-bold uppercase tracking-wider">About Me</span>
             </div>
@@ -41,10 +49,16 @@ export const About = () => {
                 ))}
               </ul>
             </div>
-          </div>
+          </motion.div>
 
           {/* Decorative Element */}
-          <div className="space-y-4">
+          <motion.div 
+            className="space-y-4"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
             <div className="brutal-card bg-primary p-8">
               <div className="text-6xl font-bold mb-4">3+</div>
               <div className="text-xl font-bold">Years of Experience</div>
@@ -57,7 +71,7 @@ export const About = () => {
               <div className="text-6xl font-bold mb-4">100%</div>
               <div className="text-xl font-bold">Client Satisfaction</div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
