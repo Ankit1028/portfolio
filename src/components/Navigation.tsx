@@ -1,167 +1,108 @@
-import { Button } from "@/components/ui/button";
-import { Menu, X, Sun, Moon } from "lucide-react";
 import { useState, useEffect } from "react";
-import { useTheme } from "@/hooks/use-theme";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "@/constants/navigation.constants";
 
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("");
-  const { theme, toggleTheme } = useTheme();
+  const [active, setActive] = useState<string>("#home");
 
   useEffect(() => {
-    const observerOptions = {
-      root: null,
-      rootMargin: "-20% 0px -60% 0px",
-      threshold: 0,
-    };
-
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = entry.target.id;
-          setActiveSection(`#${id}`);
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(observerCallback, observerOptions);
-
-    // Observe all sections
-    const sections = ["home", "about", "services", "projects", "experience", "skills", "contact"];
-    sections.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) {
-        observer.observe(element);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(`#${e.target.id}`);
+        });
+      },
+      { rootMargin: "-30% 0px -60% 0px" }
+    );
+    ["home", "about", "services", "projects", "experience", "skills", "contact"].forEach(
+      (id) => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
       }
-    });
-
-    // Set initial active section
-    const firstSection = document.getElementById("home");
-    if (firstSection) {
-      setActiveSection("#home");
-    }
-
-    return () => {
-      observer.disconnect();
-    };
+    );
+    return () => observer.disconnect();
   }, []);
 
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    element?.scrollIntoView({ behavior: "smooth" });
-    setIsOpen(false);
-  };
-
-  const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  const scrollTo = (href: string) => {
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
     setIsOpen(false);
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background border-b-4 border-foreground">
-      <nav className="max-w-7xl mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <div className="text-2xl font-bold flex items-center gap-2">
-            <span className="bg-primary px-3 py-1 border-4 border-foreground">AM</span>
-            <span className="hidden sm:inline">Portfolio</span>
+    <header className="sticky top-4 z-50 px-4 sm:px-6 pt-4">
+      <nav className="flex items-center justify-between gap-4">
+        {/* Logo */}
+        <div className="flex items-center gap-3">
+          <div className="w-11 h-11 rounded-xl bg-lime flex items-center justify-center font-bold text-black text-lg">
+            AM
           </div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-6">
-            {NAV_ITEMS.map((item) => (
-              <motion.button
-                key={item.label}
-                onClick={() => scrollToSection(item.href)}
-                className={`font-bold transition-colors ${
-                  activeSection === item.href
-                    ? "text-accent"
-                    : "hover:text-primary"
-                }`}
-                whileHover={{ scale: 1.1, transition: { duration: 0.2 } }}
-                whileTap={{ scale: 0.95 }}
-              >
-                {item.label}
-              </motion.button>
-            ))}
-            <motion.button
-              whileHover={{ scale: 1.1, y: -2, transition: { duration: 0.2 } }}
-              whileTap={{ scale: 0.95 }}
-              onClick={toggleTheme}
-              className="p-2 border-4 border-foreground bg-accent text-accent-foreground shadow-brutal-sm"
-              aria-label="Toggle theme"
-            >
-              {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
-            </motion.button>
-            <Button
-              onClick={scrollToContact}
-              className="brutal-button bg-secondary hover:bg-secondary/90"
-            >
-              Contact Me
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="flex items-center gap-2 lg:hidden">
-            <motion.button
-              whileHover={{ scale: 1.1, transition: { duration: 0.2 } }}
-              whileTap={{ scale: 0.95 }}
-              onClick={toggleTheme}
-              className="p-2 border-4 border-foreground bg-accent text-accent-foreground shadow-brutal-sm"
-              aria-label="Toggle theme"
-            >
-              {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
-            </motion.button>
-            <motion.button
-              whileHover={{ scale: 1.1, transition: { duration: 0.2 } }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-2 border-4 border-foreground bg-primary shadow-brutal-sm"
-            >
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </motion.button>
-          </div>
+          <span className="mono-label hidden sm:inline">Ankit / Portfolio</span>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Center pill nav */}
+        <div className="hidden lg:flex items-center gap-1 px-2 py-2 rounded-full bg-white/5 backdrop-blur-glass border border-white/10">
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.label}
+              onClick={() => scrollTo(item.href)}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                active === item.href
+                  ? "bg-lime text-black"
+                  : "text-white/70 hover:text-white"
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Right: status + CTA */}
+        <div className="flex items-center gap-3">
+          <div className="status-tag hidden md:inline-flex">
+            <span className="status-dot" />
+            System Online
+          </div>
+          <button
+            onClick={() => scrollTo("#contact")}
+            className="hidden sm:inline-block px-5 py-2 rounded-full bg-white text-black text-sm font-semibold hover:bg-lime transition-colors"
+          >
+            Contact
+          </button>
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="lg:hidden p-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-glass"
+            aria-label="Toggle menu"
+          >
+            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile dropdown */}
+      <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="lg:hidden mt-4 brutal-card bg-card p-6 space-y-4"
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="lg:hidden mt-3 p-4 rounded-3xl bg-white/5 backdrop-blur-glass border border-white/10"
           >
             {NAV_ITEMS.map((item) => (
-              <motion.button
+              <button
                 key={item.label}
-                onClick={() => scrollToSection(item.href)}
-                className={`block w-full text-left font-bold py-2 transition-colors ${
-                  activeSection === item.href
-                    ? "text-accent"
-                    : "hover:text-primary"
+                onClick={() => scrollTo(item.href)}
+                className={`block w-full text-left px-4 py-3 rounded-2xl text-sm font-medium ${
+                  active === item.href ? "bg-lime text-black" : "text-white/70"
                 }`}
-                whileHover={{ scale: 1.05, x: 4, transition: { duration: 0.2 } }}
-                whileTap={{ scale: 0.95 }}
               >
                 {item.label}
-              </motion.button>
+              </button>
             ))}
-            <motion.div
-              whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <Button
-                onClick={scrollToContact}
-                className="brutal-button bg-secondary hover:bg-secondary/90 w-full"
-              >
-                Contact Me
-              </Button>
-            </motion.div>
           </motion.div>
         )}
-      </nav>
+      </AnimatePresence>
     </header>
   );
 };
