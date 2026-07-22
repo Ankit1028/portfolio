@@ -6,7 +6,6 @@ import {
   SiCplusplus,
   SiReact,
   SiHtml5,
-  SiCss3,
   SiAndroid,
   SiNodedotjs,
   SiExpress,
@@ -35,7 +34,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     color: "bg-secondary",
     skills: [
       { name: "React.js", level: 90, icon: SiReact },
-      { name: "HTML/CSS", level: 90, icon: [SiHtml5, SiCss3] },
+      { name: "HTML/CSS", level: 90, icon: SiHtml5 },
     ],
   },
   {
