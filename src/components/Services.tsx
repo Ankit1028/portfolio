@@ -3,55 +3,51 @@ import { SERVICES } from "@/constants/services.constants";
 
 export const Services = () => {
   return (
-    <section className="py-20 px-4">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <div className="inline-block px-6 py-2 bg-accent text-accent-foreground border-4 border-foreground shadow-brutal-sm mb-6">
-            <span className="text-sm font-bold uppercase tracking-wider">Services</span>
-          </div>
-          <h2 className="text-5xl lg:text-6xl font-bold">
-            Transforming ideas into{" "}
-            <span className="inline-block bg-primary px-4 py-2 border-4 border-foreground">
-              intuitive
-            </span>{" "}
-            digital experiences
-          </h2>
+    <div className="px-4 sm:px-8 py-24 lg:py-32 relative">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="max-w-3xl mb-16"
+      >
+        <div className="status-tag mb-6">
+          <span className="status-dot" /> // Services
         </div>
+        <h2 className="text-5xl lg:text-7xl font-light tracking-[-0.05em] leading-[0.95]">
+          Transforming ideas into{" "}
+          <span className="italic text-lime-gradient">intuitive</span> products.
+        </h2>
+      </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {SERVICES.map((service, index) => {
-            const Icon = service.icon;
-            return (
-              <motion.div
-                key={index}
-                className={`brutal-card ${service.color} p-8`}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ 
-                  scale: 1.05,
-                  y: -8,
-                  transition: { duration: 0.3 }
-                }}
-              >
-                <motion.div
-                  className="inline-block p-4 bg-card border-4 border-foreground mb-6"
-                  whileHover={{ 
-                    rotate: [0, -10, 10, -10, 0],
-                    scale: 1.1,
-                    transition: { duration: 0.5 }
-                  }}
-                >
-                  <Icon className="w-8 h-8" />
-                </motion.div>
-                <h3 className="text-3xl font-bold mb-4">{service.title}</h3>
-                <p className="text-lg">{service.description}</p>
-              </motion.div>
-            );
-          })}
-        </div>
+      <div className="grid md:grid-cols-2 gap-4">
+        {SERVICES.map((service, i) => {
+          const Icon = service.icon;
+          return (
+            <motion.div
+              key={service.title}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="glass-card-lg p-8 lg:p-10 group"
+            >
+              <div className="flex items-center gap-4 mb-8">
+                <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-lime group-hover:text-black transition-colors">
+                  <Icon className="w-6 h-6" />
+                </div>
+                <div className="mono-label">0{i + 1} / service</div>
+              </div>
+              <h3 className="text-3xl lg:text-4xl font-light tracking-tight mb-4">
+                {service.title}
+              </h3>
+              <p className="text-white/60 leading-relaxed">
+                {service.description}
+              </p>
+            </motion.div>
+          );
+        })}
       </div>
-    </section>
+    </div>
   );
 };

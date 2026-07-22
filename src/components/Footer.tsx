@@ -1,49 +1,95 @@
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { SOCIAL_LINKS } from "@/constants/footer.constants";
 
 export const Footer = () => {
+  const scrollTo = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
   return (
-    <footer className="border-t-4 border-foreground bg-foreground text-background py-12 px-4">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Brand */}
-          <div className="text-center md:text-left">
-            <div className="text-2xl font-bold mb-2 flex items-center gap-2 justify-center md:justify-start">
-              <span className="bg-primary text-foreground px-3 py-1 border-4 border-background">AM</span>
-              <span>Ankit Maurya</span>
+    <footer className="relative bg-black rounded-t-[4rem] mt-8 overflow-hidden">
+      {/* Watermark */}
+      <div className="absolute inset-x-0 top-4 flex justify-center pointer-events-none select-none">
+        <div className="text-[8rem] md:text-[14rem] lg:text-[20rem] font-bold tracking-[-0.08em] leading-none text-white/[0.04]">
+          ANKIT
+        </div>
+      </div>
+
+      <div className="relative px-4 sm:px-8 pt-20 pb-10">
+        {/* CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-4xl mx-auto mb-24"
+        >
+          <div className="mono-label mb-6 justify-center">// Ready to start?</div>
+          <h2 className="text-5xl lg:text-7xl font-light tracking-[-0.05em] leading-[0.95] mb-10">
+            Have a project?{" "}
+            <span className="italic text-lime-gradient">Let's talk</span>.
+          </h2>
+          <button
+            onClick={() => scrollTo("contact")}
+            className="group relative inline-flex items-center gap-3 px-10 py-6 rounded-full bg-lime text-black font-semibold text-lg overflow-hidden"
+            style={{ boxShadow: "0 0 40px rgba(204,255,0,0.35)" }}
+          >
+            <span className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+            <span className="relative">Start a project</span>
+            <ArrowUpRight className="relative w-5 h-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </button>
+        </motion.div>
+
+        {/* Bottom 3 columns */}
+        <div className="grid md:grid-cols-3 gap-10 pt-12 border-t border-white/10">
+          <div>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-9 h-9 rounded-xl bg-lime flex items-center justify-center font-bold text-black text-sm">
+                AM
+              </div>
+              <span className="font-medium">Ankit Maurya</span>
             </div>
-            <p className="text-background/80">Software Developer</p>
+            <p className="text-white/50 text-sm max-w-xs">
+              Software developer. Shipping web & mobile products that feel good
+              to use.
+            </p>
           </div>
 
-          {/* Social Links */}
-          <div className="flex gap-4">
-            {SOCIAL_LINKS.map((social) => {
-              const Icon = social.icon;
-              return (
-                <motion.a
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  className="p-3 bg-background text-foreground border-4 border-background transition-colors shadow-[4px_4px_0_hsl(var(--background))]"
-                  whileHover={{ 
-                    scale: 1.15,
-                    y: -4,
-                    rotate: [0, -10, 10, -10, 0],
-                    transition: { duration: 0.3 }
-                  }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <Icon className="w-5 h-5" />
-                </motion.a>
-              );
-            })}
+          <div>
+            <div className="mono-label mb-4">// Links</div>
+            <ul className="space-y-2 text-white/60 text-sm">
+              <li><button onClick={() => scrollTo("about")} className="hover:text-lime">About</button></li>
+              <li><button onClick={() => scrollTo("projects")} className="hover:text-lime">Projects</button></li>
+              <li><button onClick={() => scrollTo("experience")} className="hover:text-lime">Experience</button></li>
+              <li><button onClick={() => scrollTo("contact")} className="hover:text-lime">Contact</button></li>
+            </ul>
+          </div>
+
+          <div>
+            <div className="mono-label mb-4">// Elsewhere</div>
+            <div className="flex gap-3">
+              {SOCIAL_LINKS.map((s) => {
+                const Icon = s.icon;
+                return (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    aria-label={s.label}
+                    className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:border-lime hover:text-lime transition-colors"
+                  >
+                    <Icon className="w-4 h-4" />
+                  </a>
+                );
+              })}
+            </div>
           </div>
         </div>
 
-        <div className="mt-8 pt-8 border-t-4 border-background text-center">
-          <p className="text-background/80">
-            © {new Date().getFullYear()} Ankit Maurya. All rights reserved.
-          </p>
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between gap-3 text-xs font-mono text-white/40">
+          <div>© {new Date().getFullYear()} ANKIT MAURYA / ALL RIGHTS RESERVED</div>
+          <div className="flex items-center gap-2">
+            <span className="status-dot" /> DESIGNED & BUILT IN INDIA
+          </div>
         </div>
       </div>
     </footer>
