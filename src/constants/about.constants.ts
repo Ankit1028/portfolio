@@ -1,8 +1,7 @@
 export const ABOUT_SKILLS = [
-  "UI/UX Design & Prototyping",
-  "Full-Stack Web Development",
-  "Mobile App Development",
-  "Database Design & API Integration",
-  "Performance Optimization",
+  "Enterprise web portals: PHP, MySQL, role-based access",
+  "Cross-platform mobile apps with React Native (iOS & Android)",
+  "Payment gateways (3DS), Firebase, FCM & Google Maps integrations",
+  "System design & database architecture",
+  "Figma-to-code UIs in Agile teams",
 ] as const;
-

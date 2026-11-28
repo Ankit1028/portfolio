@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "@/constants/navigation.constants";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
+import { PROFILE } from "@/constants/profile.constants";
 
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,12 +18,10 @@ export const Navigation = () => {
       },
       { rootMargin: "-30% 0px -60% 0px" }
     );
-    ["home", "about", "services", "projects", "experience", "skills", "contact"].forEach(
-      (id) => {
-        const el = document.getElementById(id);
-        if (el) observer.observe(el);
-      }
-    );
+    NAV_ITEMS.forEach(({ href }) => {
+      const el = document.querySelector(href);
+      if (el) observer.observe(el);
+    });
     return () => observer.disconnect();
   }, []);
 
@@ -32,18 +32,18 @@ export const Navigation = () => {
 
   return (
     <header className="sticky top-4 z-50 px-4 sm:px-6 pt-4">
-      <nav className="flex items-center justify-between gap-4">
+      <nav aria-label="Main" className="flex items-center justify-between gap-4">
         {/* Logo */}
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl bg-lime flex items-center justify-center font-bold text-black text-lg">
+          <a href="#home" onClick={(e) => { e.preventDefault(); scrollTo("#home"); }} aria-label="Back to top" className="w-11 h-11 rounded-xl bg-lime flex items-center justify-center font-bold text-black text-lg">
             AM
-          </div>
+          </a>
           <span className="mono-label hidden sm:inline">Ankit / Portfolio</span>
         </div>
 
         {/* Center pill nav */}
         <div className="hidden lg:flex items-center gap-1 px-2 py-2 rounded-full bg-white/5 backdrop-blur-glass border border-white/10">
-          {NAV_ITEMS.map((item) => (
+          {NAV_ITEMS.filter((item) => item.href !== "#contact").map((item) => (
             <button
               key={item.label}
               onClick={() => scrollTo(item.href)}
@@ -60,10 +60,13 @@ export const Navigation = () => {
 
         {/* Right: status + CTA */}
         <div className="flex items-center gap-3">
-          <div className="status-tag hidden md:inline-flex">
-            <span className="status-dot" />
-            System Online
-          </div>
+          {PROFILE.availability && (
+            <div className="status-tag hidden md:inline-flex">
+              <span className="status-dot" />
+              {PROFILE.availability}
+            </div>
+          )}
+          <ThemeSwitcher />
           <button
             onClick={() => scrollTo("#contact")}
             className="hidden sm:inline-block px-5 py-2 rounded-full bg-white text-black text-sm font-semibold hover:bg-lime transition-colors"
@@ -74,6 +77,7 @@ export const Navigation = () => {
             onClick={() => setIsOpen(!isOpen)}
             className="lg:hidden p-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-glass"
             aria-label="Toggle menu"
+            aria-expanded={isOpen}
           >
             {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

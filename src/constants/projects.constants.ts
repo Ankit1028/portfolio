@@ -2,32 +2,35 @@ import type { Project } from "@/types/projects.types";
 
 export const PROJECTS: Project[] = [
   {
-    title: "InventLife App",
-    description: "An essentials & medicine shopping app with full cart/order flow",
-    tech: ["React Native", "Redux", "Firebase"],
-    color: "bg-primary",
-    category: "React Native",
+    title: "Hospital Information System",
+    description:
+      "Enterprise healthcare portal for a live client: OPD/IPD workflows, patient registration, billing, appointments and inventory, with strict data integrity, multi-user role-based access and real-time reporting.",
+    tech: ["PHP", "MySQL", "JavaScript", "Bootstrap", "REST API", "RBAC"],
+    category: "Web / Healthcare",
+    link: "", // live site, store listing or repo — card becomes clickable when set
   },
   {
-    title: "BMobileGo – Recharge & Bill Pay App",
-    description: "Recharge utility app with secure payment flow",
-    tech: ["React Native", "Redux Toolkit", "Razorpay 3DS"],
-    color: "bg-secondary",
-    category: "React Native",
+    title: "Recharge & Bill Payment App",
+    description:
+      "Multi-service utility app for mobile recharges and electricity/water bill payments, with secure 3DS payment integration, JWT sessions and full transaction history.",
+    tech: ["React Native", "Redux Toolkit", "3DS Payments", "REST API", "JWT"],
+    category: "Mobile / Fintech",
+    link: "",
   },
   {
-    title: "PG Admin Panel",
-    description: "Full-stack PG/hostel booking dashboard",
-    tech: ["PHP", "MySQL", "React.js"],
-    color: "bg-accent",
-    category: "PHP",
+    title: "Medicine & Essentials Shopping App",
+    description:
+      "Production e-commerce app with real-time Firebase inventory sync, cart management and order tracking, built so concurrent sessions transact without conflicts.",
+    tech: ["React Native", "Redux", "Firebase", "REST API"],
+    category: "Mobile / Commerce",
+    link: "",
   },
   {
     title: "Caffeine Kraft",
-    description: "A modern coffee catalog cart app",
+    description:
+      "Coffee discovery app with browsing, search, favourites and a cart, built to production UI standards with reusable components.",
     tech: ["React Native", "Expo", "Context API"],
-    color: "bg-primary",
-    category: "React Native",
+    category: "Mobile",
+    link: "",
   },
 ];
-

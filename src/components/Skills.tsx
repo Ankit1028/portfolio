@@ -32,48 +32,23 @@ export const Skills = () => {
           >
             <div className="flex items-center justify-between mb-6">
               <div className="mono-label">0{i + 1} / stack</div>
-              <h3 className="text-xl font-medium tracking-tight">
-                {cat.category}
-              </h3>
+              <h3 className="text-xl font-medium tracking-tight">{cat.category}</h3>
             </div>
 
-            <div className="space-y-4">
-              {cat.skills.map((skill, si) => {
-                const icons = skill.icon
-                  ? Array.isArray(skill.icon)
-                    ? skill.icon
-                    : [skill.icon]
-                  : [];
+            <ul className="flex flex-wrap gap-2">
+              {cat.skills.map((skill) => {
+                const Icon = skill.icon;
                 return (
-                  <div key={skill.name}>
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-2 text-white/80 text-sm">
-                        {icons.map((Icon, ii) => (
-                          <Icon key={ii} className="w-4 h-4 text-lime" />
-                        ))}
-                        <span>{skill.name}</span>
-                      </div>
-                      <span className="font-mono text-xs text-white/50">
-                        {skill.level}%
-                      </span>
-                    </div>
-                    <div className="h-1 bg-white/10 rounded-full overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.level}%` }}
-                        viewport={{ once: true }}
-                        transition={{
-                          duration: 1,
-                          delay: i * 0.08 + si * 0.05,
-                          ease: [0.4, 0, 0.2, 1],
-                        }}
-                        className="h-full bg-lime rounded-full"
-                      />
-                    </div>
-                  </div>
+                  <li
+                    key={skill.name}
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-white/85 hover:border-lime/40 transition-colors"
+                  >
+                    {Icon && <Icon className="w-4 h-4 text-lime" aria-hidden />}
+                    {skill.name}
+                  </li>
                 );
               })}
-            </div>
+            </ul>
           </motion.div>
         ))}
       </div>

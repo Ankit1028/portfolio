@@ -20,47 +20,48 @@ export default {
       backdropBlur: {
         glass: '16px',
       },
+      /* All colors resolve to per-theme CSS variables (RGB triplets) defined
+         in src/index.css under [data-theme="..."].
+         `white` = theme ink (foreground), `black` = theme paper (background),
+         so existing text-white/60, bg-black, etc. follow the active theme. */
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        obsidian: "#0c0c0c",
-        lime: {
-          DEFAULT: "#ccff00",
-          glow: "rgba(204, 255, 0, 0.3)",
-        },
-        emerald: {
-          glow: "#10b981",
-        },
+        white: "rgb(var(--c-ink) / <alpha-value>)",
+        black: "rgb(var(--c-paper) / <alpha-value>)",
+        obsidian: "rgb(var(--c-surface) / <alpha-value>)",
+        lime: "rgb(var(--c-accent) / <alpha-value>)",
+        accent2: "rgb(var(--c-accent-2) / <alpha-value>)",
+        border: "rgb(var(--c-ink) / 0.1)",
+        input: "rgb(var(--c-ink) / 0.1)",
+        ring: "rgb(var(--c-accent) / <alpha-value>)",
+        background: "rgb(var(--c-paper) / <alpha-value>)",
+        foreground: "rgb(var(--c-ink) / <alpha-value>)",
         primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+          DEFAULT: "rgb(var(--c-accent) / <alpha-value>)",
+          foreground: "rgb(var(--c-paper) / <alpha-value>)",
         },
         secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
+          DEFAULT: "rgb(var(--c-accent-2) / <alpha-value>)",
+          foreground: "rgb(var(--c-paper) / <alpha-value>)",
         },
         destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
+          DEFAULT: "hsl(0 84% 60%)",
+          foreground: "hsl(0 0% 98%)",
         },
         muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
+          DEFAULT: "rgb(var(--c-surface) / <alpha-value>)",
+          foreground: "rgb(var(--c-ink) / 0.6)",
         },
         accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
+          DEFAULT: "rgb(var(--c-accent) / <alpha-value>)",
+          foreground: "rgb(var(--c-paper) / <alpha-value>)",
         },
         popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
+          DEFAULT: "rgb(var(--c-surface) / <alpha-value>)",
+          foreground: "rgb(var(--c-ink) / <alpha-value>)",
         },
         card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
+          DEFAULT: "rgb(var(--c-surface) / <alpha-value>)",
+          foreground: "rgb(var(--c-ink) / <alpha-value>)",
         },
       },
       borderRadius: {
@@ -88,5 +89,5 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [],
 } satisfies Config;

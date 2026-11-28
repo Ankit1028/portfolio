@@ -32,7 +32,7 @@ export const Footer = () => {
           <button
             onClick={() => scrollTo("contact")}
             className="group relative inline-flex items-center gap-3 px-10 py-6 rounded-full bg-lime text-black font-semibold text-lg overflow-hidden"
-            style={{ boxShadow: "0 0 40px rgba(204,255,0,0.35)" }}
+            style={{ boxShadow: "0 0 40px rgb(var(--c-accent) / 0.35)" }}
           >
             <span className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
             <span className="relative">Start a project</span>
@@ -50,7 +50,7 @@ export const Footer = () => {
               <span className="font-medium">Ankit Maurya</span>
             </div>
             <p className="text-white/50 text-sm max-w-xs">
-              Software developer. Shipping web & mobile products that feel good
+              Full-stack developer. Shipping web portals & mobile apps that feel good
               to use.
             </p>
           </div>
@@ -65,6 +65,7 @@ export const Footer = () => {
             </ul>
           </div>
 
+          {SOCIAL_LINKS.length > 0 && (
           <div>
             <div className="mono-label mb-4">// Elsewhere</div>
             <div className="flex gap-3">
@@ -75,6 +76,7 @@ export const Footer = () => {
                     key={s.label}
                     href={s.href}
                     aria-label={s.label}
+                    {...(s.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:border-lime hover:text-lime transition-colors"
                   >
                     <Icon className="w-4 h-4" />
@@ -83,9 +85,10 @@ export const Footer = () => {
               })}
             </div>
           </div>
+          )}
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between gap-3 text-xs font-mono text-white/40">
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between gap-3 text-xs font-mono text-white/50">
           <div>© {new Date().getFullYear()} ANKIT MAURYA / ALL RIGHTS RESERVED</div>
           <div className="flex items-center gap-2">
             <span className="status-dot" /> DESIGNED & BUILT IN INDIA
