@@ -3,21 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ankit Maurya - Software Developer Portfolio</title>
-    <meta name="description" content="Software Developer specializing in React Native, Full-Stack Web Development, and Mobile Applications. Building scalable, high-performance digital experiences." />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash of the default theme
+      (function () {
+        var themes = ["obsidian", "violet", "ember", "ocean", "daylight"];
+        var t = "obsidian";
+        try { var s = localStorage.getItem("portfolio-theme"); if (themes.indexOf(s) !== -1) t = s; } catch (e) {}
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+    <title>Ankit Maurya - Full-Stack Developer (Web & Mobile)</title>
+    <meta name="description" content="Ankit Maurya, full-stack developer in Delhi building production web portals and React Native apps for iOS & Android. React Native, React.js, Node.js, PHP, MySQL." />
     <meta name="author" content="Ankit Maurya" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <meta property="og:title" content="Ankit Maurya - Software Developer Portfolio" />
-    <meta property="og:description" content="Software Developer specializing in React Native, Full-Stack Web Development, and Mobile Applications." />
+    <meta property="og:title" content="Ankit Maurya - Full-Stack Developer (Web & Mobile)" />
+    <meta property="og:description" content="Full-stack developer building production web portals and React Native apps for iOS & Android." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <!-- TODO: add a 1200x630 preview image to /public and your deployed URL:
+    <meta property="og:image" content="https://YOUR-DOMAIN/og-image.png" />
+    <meta property="og:url" content="https://YOUR-DOMAIN/" />
+    <link rel="canonical" href="https://YOUR-DOMAIN/" /> -->
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Lovable" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Ankit Maurya - Full-Stack Developer (Web & Mobile)" />
+    <meta name="twitter:description" content="Full-stack developer building production web portals and React Native apps for iOS & Android." />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ankit Maurya",
+        "jobTitle": "Full-Stack Developer",
+        "address": { "@type": "PostalAddress", "addressLocality": "Delhi", "addressCountry": "IN" },
+        "sameAs": ["https://github.com/Ankit1028", "https://www.linkedin.com/in/ankitmaurya28/"],
+        "knowsAbout": ["React Native", "React.js", "Node.js", "PHP", "MySQL", "Firebase"]
+      }
+    </script>
   </head>
 
   <body>

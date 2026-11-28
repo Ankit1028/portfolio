@@ -7,3 +7,5 @@ export * from "./navigation.constants";
 export * from "./footer.constants";
 export * from "./contact.constants";
 
+export * from "./profile.constants";
+export * from "./themes.constants";

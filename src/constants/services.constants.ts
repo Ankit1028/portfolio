@@ -5,14 +5,13 @@ export const SERVICES: Service[] = [
   {
     icon: Smartphone,
     title: "Mobile App Development",
-    description: "Crafting seamless and user-friendly mobile applications for iOS and Android platforms.",
-    color: "bg-primary",
+    description:
+      "Production React Native apps for iOS & Android: geolocation, background tasks, offline-first storage, native Java modules, payments and push notifications.",
   },
   {
     icon: Globe,
-    title: "Web Development",
-    description: "Designing responsive and engaging websites tailored to user needs and modern standards.",
-    color: "bg-secondary",
+    title: "Full-Stack Web Development",
+    description:
+      "Data-heavy web portals and dashboards, from database design and REST APIs to role-based access and responsive, pixel-perfect frontends.",
   },
 ];
-

@@ -2,7 +2,6 @@ import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
 import { Services } from "@/components/Services";
-import { Methodology } from "@/components/Methodology";
 import { Projects } from "@/components/Projects";
 import { Experience } from "@/components/Experience";
 import { Skills } from "@/components/Skills";
@@ -24,14 +23,13 @@ const Index = () => {
         <div className="relative z-10">
           <Navigation />
           <main>
-            <section id="home"><Hero /></section>
-            <section id="about"><About /></section>
-            <section id="services"><Services /></section>
-            <Methodology />
-            <section id="projects"><Projects /></section>
-            <section id="experience"><Experience /></section>
-            <section id="skills"><Skills /></section>
-            <section id="contact"><Contact /></section>
+            <section id="home" aria-label="Introduction" className="scroll-mt-24"><Hero /></section>
+            <section id="about" aria-label="About" className="scroll-mt-24"><About /></section>
+            <section id="services" aria-label="Services" className="scroll-mt-24"><Services /></section>
+            <section id="projects" aria-label="Projects" className="scroll-mt-24"><Projects /></section>
+            <section id="experience" aria-label="Experience" className="scroll-mt-24"><Experience /></section>
+            <section id="skills" aria-label="Skills" className="scroll-mt-24"><Skills /></section>
+            <section id="contact" aria-label="Contact" className="scroll-mt-24"><Contact /></section>
           </main>
           <Footer />
         </div>

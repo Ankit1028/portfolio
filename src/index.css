@@ -2,77 +2,77 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Obsidian & Lime — Glassmorphism Design System
-   All colors in HSL. Dark-first, high contrast, tech-industrial. */
+/* Multi-theme glassmorphism design system.
+   Every color is an RGB triplet so Tailwind can apply alpha (e.g. text-white/60).
+   --c-paper    page background (Tailwind `black`)
+   --c-surface  floating shell surface (Tailwind `obsidian`)
+   --c-ink      foreground text (Tailwind `white`)
+   --c-accent   primary accent (Tailwind `lime`)
+   --c-accent-2 secondary glow
+   Add a theme: copy a block below, then register it in src/constants/themes.constants.ts */
 
 @layer base {
-  :root {
-    /* Obsidian shell */
-    --background: 0 0% 0%;
-    --foreground: 0 0% 92%;
-
-    --card: 0 0% 5%;
-    --card-foreground: 0 0% 92%;
-
-    --popover: 0 0% 5%;
-    --popover-foreground: 0 0% 92%;
-
-    /* Neon Lime primary */
-    --primary: 72 100% 50%;
-    --primary-foreground: 0 0% 0%;
-
-    /* Emerald Glow secondary */
-    --secondary: 160 84% 39%;
-    --secondary-foreground: 0 0% 0%;
-
-    --muted: 0 0% 8%;
-    --muted-foreground: 0 0% 60%;
-
-    --accent: 72 100% 50%;
-    --accent-foreground: 0 0% 0%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-
-    /* Subtle white borders for glass surfaces */
-    --border: 0 0% 100%;
-    --input: 0 0% 100%;
-    --ring: 72 100% 50%;
-
-    --radius: 2.5rem;
+  :root,
+  [data-theme="obsidian"] {
+    --c-paper: 0 0 0;
+    --c-surface: 12 12 12;
+    --c-ink: 235 235 235;
+    --c-accent: 204 255 0;
+    --c-accent-2: 16 185 129;
+    color-scheme: dark;
   }
 
-  .dark {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 92%;
-    --card: 0 0% 5%;
-    --card-foreground: 0 0% 92%;
-    --popover: 0 0% 5%;
-    --popover-foreground: 0 0% 92%;
-    --primary: 72 100% 50%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 160 84% 39%;
-    --secondary-foreground: 0 0% 0%;
-    --muted: 0 0% 8%;
-    --muted-foreground: 0 0% 60%;
-    --accent: 72 100% 50%;
-    --accent-foreground: 0 0% 0%;
-    --border: 0 0% 100%;
-    --input: 0 0% 100%;
-    --ring: 72 100% 50%;
+  [data-theme="violet"] {
+    --c-paper: 6 4 16;
+    --c-surface: 14 11 28;
+    --c-ink: 236 233 252;
+    --c-accent: 180 150 255;
+    --c-accent-2: 244 114 182;
+    color-scheme: dark;
+  }
+
+  [data-theme="ember"] {
+    --c-paper: 10 6 4;
+    --c-surface: 20 13 10;
+    --c-ink: 245 236 228;
+    --c-accent: 255 122 26;
+    --c-accent-2: 250 204 21;
+    color-scheme: dark;
+  }
+
+  [data-theme="ocean"] {
+    --c-paper: 2 8 20;
+    --c-surface: 7 18 34;
+    --c-ink: 226 240 250;
+    --c-accent: 34 211 238;
+    --c-accent-2: 99 102 241;
+    color-scheme: dark;
+  }
+
+  [data-theme="daylight"] {
+    --c-paper: 232 228 218;
+    --c-surface: 247 244 237;
+    --c-ink: 22 22 24;
+    --c-accent: 37 64 255;
+    --c-accent-2: 255 99 64;
+    color-scheme: light;
+  }
+
+  :root {
+    --radius: 2.5rem;
   }
 }
 
 @layer base {
   * {
-    border-color: hsl(0 0% 100% / 0.1);
+    border-color: rgb(var(--c-ink) / 0.1);
   }
 
   html,
   body {
     scrollbar-width: none;
     -ms-overflow-style: none;
-    background: #000;
+    background: rgb(var(--c-paper));
   }
 
   html::-webkit-scrollbar,
@@ -89,60 +89,74 @@
     @apply font-grotesk;
     letter-spacing: -0.04em;
   }
+
+  ::selection {
+    background: rgb(var(--c-accent));
+    color: rgb(var(--c-paper));
+  }
+
+  /* Applied briefly while switching themes so colors cross-fade */
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition: background-color 400ms ease, border-color 400ms ease,
+                color 400ms ease, fill 400ms ease, box-shadow 400ms ease !important;
+  }
 }
 
 @layer components {
   /* Glass surface */
   .glass-card {
-    background: rgba(255, 255, 255, 0.03);
+    background: rgb(var(--c-ink) / 0.03);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgb(var(--c-ink) / 0.1);
     border-radius: 1.5rem;
     transition: border-color 300ms cubic-bezier(0.4, 0, 0.2, 1),
                 transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .glass-card:hover {
-    border-color: rgba(204, 255, 0, 0.4);
+    border-color: rgb(var(--c-accent) / 0.4);
   }
 
   .glass-card-lg {
-    background: rgba(255, 255, 255, 0.03);
+    background: rgb(var(--c-ink) / 0.03);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgb(var(--c-ink) / 0.1);
     border-radius: 2.5rem;
     transition: border-color 300ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .glass-card-lg:hover {
-    border-color: rgba(204, 255, 0, 0.4);
+    border-color: rgb(var(--c-accent) / 0.4);
   }
 
   /* Neon Pulse Button */
   .neon-button {
-    background-color: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
+    background-color: rgb(var(--c-accent));
+    color: rgb(var(--c-paper));
     font-weight: 700;
     border-radius: 9999px;
     padding: 1rem 2rem;
-    box-shadow: 0 0 30px rgba(204, 255, 0, 0.3);
+    box-shadow: 0 0 30px rgb(var(--c-accent) / 0.3);
     transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1),
                 box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .neon-button:hover {
     transform: scale(1.05);
-    box-shadow: 0 0 45px rgba(204, 255, 0, 0.5);
+    box-shadow: 0 0 45px rgb(var(--c-accent) / 0.5);
   }
 
   /* Ghost / glass button */
   .ghost-button {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgb(var(--c-ink) / 0.05);
     backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: hsl(var(--foreground));
+    border: 1px solid rgb(var(--c-ink) / 0.15);
+    color: rgb(var(--c-ink));
     font-weight: 500;
     border-radius: 9999px;
     padding: 1rem 2rem;
@@ -150,8 +164,8 @@
   }
 
   .ghost-button:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.3);
+    background: rgb(var(--c-ink) / 0.1);
+    border-color: rgb(var(--c-ink) / 0.3);
   }
 
   /* System status tag */
@@ -163,23 +177,23 @@
     text-transform: uppercase;
     letter-spacing: 0.2em;
     font-size: 10px;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgb(var(--c-ink) / 0.7);
   }
 
   .status-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: #ccff00;
-    box-shadow: 0 0 8px rgba(204, 255, 0, 0.8);
+    background-color: rgb(var(--c-accent));
+    box-shadow: 0 0 8px rgb(var(--c-accent) / 0.8);
     animation: pulse-dot 2s infinite;
   }
 
   /* Backgrounds */
   .grid-bg {
     background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      linear-gradient(to right, rgb(var(--c-ink) / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--c-ink) / 0.04) 1px, transparent 1px);
     background-size: 60px 60px;
   }
 
@@ -207,19 +221,25 @@
   }
 
   .glow-lime {
-    background: radial-gradient(circle, rgba(204, 255, 0, 0.35), transparent 70%);
+    background: radial-gradient(circle, rgb(var(--c-accent) / 0.35), transparent 70%);
   }
 
   .glow-emerald {
-    background: radial-gradient(circle, rgba(16, 185, 129, 0.3), transparent 70%);
+    background: radial-gradient(circle, rgb(var(--c-accent-2) / 0.3), transparent 70%);
   }
 
   /* Gradient text */
   .text-lime-gradient {
-    background: linear-gradient(135deg, #ccff00 0%, #ffffff 100%);
+    background: linear-gradient(135deg, rgb(var(--c-accent)) 0%, rgb(var(--c-ink)) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    /* Italic glyphs overhang their box; background-clip:text cuts them off.
+       Extend the painted area with padding and cancel it out with margin. */
+    padding: 0.08em 0.15em 0.12em 0.12em;
+    margin: -0.08em -0.15em -0.12em -0.12em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   /* Mono label */
@@ -228,7 +248,7 @@
     text-transform: uppercase;
     letter-spacing: 0.2em;
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgb(var(--c-ink) / 0.6);
   }
 }
 
@@ -256,4 +276,16 @@
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+/* Respect the OS "reduce motion" setting for CSS animations too */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

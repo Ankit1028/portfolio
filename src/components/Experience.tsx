@@ -68,7 +68,7 @@ export const Experience = () => {
         >
           <div className="absolute inset-0 noise-overlay" />
           <div className="relative">
-            <div className="mono-label mb-3" style={{ color: "rgba(0,0,0,0.6)" }}>
+            <div className="mono-label mb-3" style={{ color: "rgb(var(--c-paper) / 0.6)" }}>
               // Education
             </div>
             <h3 className="text-2xl font-medium tracking-tight mb-2">
@@ -89,7 +89,7 @@ export const Experience = () => {
             </div>
 
             <div>
-              <div className="mono-label mb-2" style={{ color: "rgba(0,0,0,0.6)" }}>
+              <div className="mono-label mb-2" style={{ color: "rgb(var(--c-paper) / 0.6)" }}>
                 // Coursework
               </div>
               <div className="flex flex-wrap gap-1.5">
