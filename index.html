@@ -4,12 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
-      // Apply the saved theme before first paint to avoid a flash of the default theme
+      // Apply the saved theme (style) and color (accent) before first paint to avoid a flash
       (function () {
-        var themes = ["obsidian", "violet", "ember", "ocean", "daylight"];
-        var t = "obsidian";
-        try { var s = localStorage.getItem("portfolio-theme"); if (themes.indexOf(s) !== -1) t = s; } catch (e) {}
-        document.documentElement.setAttribute("data-theme", t);
+        var root = document.documentElement;
+        function pick(key, valid, fallback) {
+          try { var v = localStorage.getItem(key); if (valid.indexOf(v) !== -1) return v; } catch (e) {}
+          return fallback;
+        }
+        root.setAttribute("data-theme", pick("portfolio-theme", ["glass", "noir", "daylight"], "glass"));
+        root.setAttribute("data-color", pick("portfolio-color", ["lime", "crimson", "violet", "ember", "ocean", "cobalt"], "lime"));
       })();
     </script>
     <title>Ankit Maurya - Full-Stack Developer (Web & Mobile)</title>
@@ -19,7 +22,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <meta property="og:title" content="Ankit Maurya - Full-Stack Developer (Web & Mobile)" />
     <meta property="og:description" content="Full-stack developer building production web portals and React Native apps for iOS & Android." />

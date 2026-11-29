@@ -1,11 +1,11 @@
 # Ankit Maurya — Portfolio
 
 Personal portfolio of **Ankit Maurya**, Software Developer (React Native, full-stack web & mobile).
-A dark-first glassmorphism design with five switchable color themes.
+A dark-first glassmorphism design where the visual **theme** and the accent **color** are picked independently.
 
 ## Features
 
-- 🎨 **Five themes**: Obsidian Lime, Midnight Violet, Ember, Deep Ocean, and Daylight (light). Pick one from the palette button in the nav. The choice is saved, and the page loads straight into it without flashing the default.
+- 🎨 **Theme × color**: pick a theme (Glass, Noir, or Daylight) and, separately, an accent color (Lime, Crimson, Violet, Ember, Ocean, or Cobalt), giving 18 combinations. Use the palette button in the nav. Both choices are saved, and the page loads straight into them without flashing the defaults.
 - 📱 **Responsive**: shell layout, bento grids, and a mobile menu
 - 🎭 **Motion**: Framer Motion entrance animations that respect the OS *reduce motion* setting
 - ✉️ **Contact form** that opens the visitor's mail app, pre-filled and addressed to you. No backend is needed.
@@ -38,17 +38,20 @@ All content lives in `src/constants/`:
 | `experience.constants.ts` | Work history and education. Years of experience is computed from `CAREER_START`. |
 | `skills.constants.ts` | Skill groups and icons |
 | `services.constants.ts`, `about.constants.ts` | Services and "what I do" list |
-| `themes.constants.ts` | Theme names and picker swatches |
+| `themes.constants.ts` | Theme and color options shown in the picker |
 
 Put your resume in `public/` (e.g. `public/Ankit_Maurya_Resume.pdf`) and set `resumeUrl: "/Ankit_Maurya_Resume.pdf"`.
 
-### Adding a theme
+### Adding a theme or color
 
-1. Copy a `[data-theme="..."]` block in `src/index.css` and change the RGB values.
-2. Add an entry to `THEMES` in `src/constants/themes.constants.ts`.
-3. Add the id to the list in the inline script in `index.html`.
+Appearance is two independent layers in `src/index.css`:
 
-All colors come from CSS variables. Tailwind's `white`, `black`, `lime`, and `obsidian` are mapped to the theme's ink, paper, accent, and surface, so classes like `text-white/60` follow the active theme automatically.
+- **Theme** (`[data-theme="..."]`): background, text, fonts, and any style rules, such as Noir's spinning button borders. A theme picks the dark (`-d`) or light (`-l`) variant of the active color.
+- **Color** (`[data-color="..."]`): the accent and secondary accent, plus the text color used on top of the accent, each with a dark-theme and a light-theme variant.
+
+To add one: copy a block in `src/index.css`, add an entry to `THEMES` or `COLORS` in `src/constants/themes.constants.ts`, and add the id to the inline script in `index.html`.
+
+All components use the resolved tokens (`--c-accent`, `--c-ink`, …). Tailwind's `white`, `black`, `lime`, and `obsidian` map to ink, paper, accent, and surface, so classes like `text-white/60` follow both choices automatically.
 
 ## Project Structure
 

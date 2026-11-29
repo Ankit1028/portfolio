@@ -33,7 +33,7 @@ export const Services = () => {
               className="glass-card-lg p-8 lg:p-10 group"
             >
               <div className="flex items-center gap-4 mb-8">
-                <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-lime group-hover:text-black transition-colors">
+                <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-lime group-hover:text-on-accent transition-colors">
                   <Icon className="w-6 h-6" />
                 </div>
                 <div className="mono-label">0{i + 1} / service</div>

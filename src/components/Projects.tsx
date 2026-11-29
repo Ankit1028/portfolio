@@ -14,14 +14,14 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
       <div className="relative">
         <div
           className="mono-label mb-3"
-          style={accent ? { color: "rgb(var(--c-paper) / 0.6)" } : undefined}
+          style={accent ? { color: "rgb(var(--c-on-accent) / 0.6)" } : undefined}
         >
           0{index + 1} / {project.category}
         </div>
         <h3 className={`text-2xl lg:text-3xl tracking-tight mb-3 ${accent ? "font-medium" : "font-light"}`}>
           {project.title}
         </h3>
-        <p className={accent ? "text-black/75" : "text-white/60"}>{project.description}</p>
+        <p className={accent ? "text-on-accent/75" : "text-white/60"}>{project.description}</p>
       </div>
 
       <div className="relative flex items-end justify-between gap-4 mt-8">
@@ -31,7 +31,7 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
               key={t}
               className={`px-3 py-1 rounded-full text-xs font-mono ${
                 accent
-                  ? "bg-black/10 text-black/80"
+                  ? "bg-on-accent/10 text-on-accent/80"
                   : "bg-white/5 border border-white/10 text-white/70"
               }`}
             >
@@ -53,7 +53,7 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
 
   const className = `${
     accent
-      ? "rounded-[2.5rem] bg-lime text-black relative overflow-hidden"
+      ? "rounded-card bg-lime text-on-accent relative overflow-hidden"
       : "glass-card-lg relative"
   } p-8 flex flex-col justify-between group`;
 

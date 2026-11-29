@@ -64,11 +64,11 @@ export const Experience = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="lg:col-span-2 rounded-[2.5rem] bg-lime text-black p-8 relative overflow-hidden h-fit lg:sticky lg:top-24"
+          className="lg:col-span-2 rounded-card bg-lime text-on-accent p-8 relative overflow-hidden h-fit lg:sticky lg:top-24"
         >
           <div className="absolute inset-0 noise-overlay" />
           <div className="relative">
-            <div className="mono-label mb-3" style={{ color: "rgb(var(--c-paper) / 0.6)" }}>
+            <div className="mono-label mb-3" style={{ color: "rgb(var(--c-on-accent) / 0.6)" }}>
               // Education
             </div>
             <h3 className="text-2xl font-medium tracking-tight mb-2">
@@ -77,26 +77,26 @@ export const Experience = () => {
             <div className="text-sm mb-6 opacity-80">{EDUCATION.institution}</div>
 
             <div className="flex flex-wrap gap-2 mb-6">
-              <span className="px-3 py-1 rounded-full bg-black/10 text-xs font-mono">
+              <span className="px-3 py-1 rounded-full bg-on-accent/10 text-xs font-mono">
                 {EDUCATION.period}
               </span>
-              <span className="px-3 py-1 rounded-full bg-black/10 text-xs font-mono">
+              <span className="px-3 py-1 rounded-full bg-on-accent/10 text-xs font-mono">
                 {EDUCATION.location}
               </span>
-              <span className="px-3 py-1 rounded-full bg-black text-lime text-xs font-mono">
+              <span className="px-3 py-1 rounded-full bg-on-accent text-lime text-xs font-mono">
                 CGPA {EDUCATION.cgpa}
               </span>
             </div>
 
             <div>
-              <div className="mono-label mb-2" style={{ color: "rgb(var(--c-paper) / 0.6)" }}>
+              <div className="mono-label mb-2" style={{ color: "rgb(var(--c-on-accent) / 0.6)" }}>
                 // Coursework
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {EDUCATION.courses.map((c) => (
                   <span
                     key={c}
-                    className="px-2.5 py-1 rounded-full bg-black/10 text-[11px] font-mono"
+                    className="px-2.5 py-1 rounded-full bg-on-accent/10 text-[11px] font-mono"
                   >
                     {c}
                   </span>

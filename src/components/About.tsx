@@ -60,13 +60,13 @@ export const About = () => {
               transition={{ duration: 0.5, delay: i * 0.1 }}
               className={
                 s.accent
-                  ? "rounded-3xl p-8 bg-lime text-black relative overflow-hidden"
+                  ? "rounded-card-sm p-8 bg-lime text-on-accent relative overflow-hidden"
                   : "glass-card p-8"
               }
             >
               {s.accent && <div className="absolute inset-0 noise-overlay" />}
               <div className="relative">
-                <div className="mono-label mb-3" style={s.accent ? { color: "rgb(var(--c-paper) / 0.6)" } : undefined}>
+                <div className="mono-label mb-3" style={s.accent ? { color: "rgb(var(--c-on-accent) / 0.6)" } : undefined}>
                   0{i + 1} / stat
                 </div>
                 <div className={`${s.value.length > 5 ? "text-3xl lg:text-4xl py-2" : "text-5xl lg:text-6xl"} font-light tracking-[-0.04em]`}>

@@ -27,16 +27,8 @@ import {
 import { DiJava, DiVisualstudio } from "react-icons/di";
 import { TbApi, TbPlugConnected, TbArrowsShuffle } from "react-icons/tb";
 
+/** Order matches the bento layout in Skills.tsx (wide, -, tall, -, -, -). */
 export const SKILL_CATEGORIES: SkillCategory[] = [
-  {
-    category: "Mobile",
-    skills: [
-      { name: "React Native", icon: SiReact },
-      { name: "Expo", icon: SiExpo },
-      { name: "Java (Android)", icon: DiJava },
-      { name: "Native Modules", icon: SiAndroid },
-    ],
-  },
   {
     category: "Frontend",
     skills: [
@@ -47,6 +39,15 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "HTML5 / CSS3", icon: SiHtml5 },
       { name: "Tailwind", icon: SiTailwindcss },
       { name: "Bootstrap", icon: SiBootstrap },
+    ],
+  },
+  {
+    category: "Mobile",
+    skills: [
+      { name: "React Native", icon: SiReact },
+      { name: "Expo", icon: SiExpo },
+      { name: "Java (Android)", icon: DiJava },
+      { name: "Native Modules", icon: SiAndroid },
     ],
   },
   {

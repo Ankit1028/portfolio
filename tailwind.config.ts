@@ -14,7 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        grotesk: ['Space Grotesk', 'sans-serif'],
+        // Per-theme fonts (set in src/index.css); default Space Grotesk
+        grotesk: ['var(--font-body)', 'sans-serif'],
+        display: ['var(--font-display)', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       backdropBlur: {
@@ -30,6 +32,7 @@ export default {
         obsidian: "rgb(var(--c-surface) / <alpha-value>)",
         lime: "rgb(var(--c-accent) / <alpha-value>)",
         accent2: "rgb(var(--c-accent-2) / <alpha-value>)",
+        "on-accent": "rgb(var(--c-on-accent) / <alpha-value>)",
         border: "rgb(var(--c-ink) / 0.1)",
         input: "rgb(var(--c-ink) / 0.1)",
         ring: "rgb(var(--c-accent) / <alpha-value>)",
@@ -65,6 +68,11 @@ export default {
         },
       },
       borderRadius: {
+        // Per-theme radii (src/index.css)
+        card: "var(--r-card)",
+        "card-sm": "var(--r-card-sm)",
+        shell: "var(--r-shell)",
+        footer: "var(--r-footer)",
         lg: "var(--radius)",
         md: "1.5rem",
         sm: "1rem",
