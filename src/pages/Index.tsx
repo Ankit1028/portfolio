@@ -11,10 +11,17 @@ import { Footer } from "@/components/Footer";
 const Index = () => {
   return (
     <div className="min-h-screen bg-black p-2 sm:p-4">
-      <div className="max-w-[1600px] mx-auto bg-obsidian rounded-[2.5rem] ring-1 ring-white/10 shadow-2xl overflow-hidden relative">
+      <div className="theme-shell max-w-[1600px] mx-auto bg-obsidian rounded-shell ring-1 ring-white/10 shadow-2xl overflow-hidden relative">
         {/* Grid + noise ambient layer */}
         <div className="absolute inset-0 grid-bg pointer-events-none z-0" />
         <div className="absolute inset-0 noise-overlay pointer-events-none z-0" />
+
+        {/* Noir-only layers (hidden in other themes via CSS) */}
+        <div className="theme-stars" aria-hidden>
+          <span className="theme-stars__layer theme-stars__layer--1" />
+          <span className="theme-stars__layer theme-stars__layer--2" />
+        </div>
+        <div className="theme-topblur" aria-hidden />
 
         {/* Ambient glow spheres */}
         <div className="glow-sphere glow-lime w-[600px] h-[600px] -top-40 -right-40 opacity-70" />

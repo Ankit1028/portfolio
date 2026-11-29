@@ -7,10 +7,10 @@ export const Footer = () => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
   return (
-    <footer className="relative bg-black rounded-t-[4rem] mt-8 overflow-hidden">
+    <footer className="site-footer relative bg-black rounded-t-footer mt-8 overflow-hidden">
       {/* Watermark */}
       <div className="absolute inset-x-0 top-4 flex justify-center pointer-events-none select-none">
-        <div className="text-[8rem] md:text-[14rem] lg:text-[20rem] font-bold tracking-[-0.08em] leading-none text-white/[0.04]">
+        <div className="text-[8rem] md:text-[14rem] lg:text-[20rem] font-bold tracking-[-0.08em] leading-none text-white/[0.04] footer-watermark">
           ANKIT
         </div>
       </div>
@@ -31,7 +31,7 @@ export const Footer = () => {
           </h2>
           <button
             onClick={() => scrollTo("contact")}
-            className="group relative inline-flex items-center gap-3 px-10 py-6 rounded-full bg-lime text-black font-semibold text-lg overflow-hidden"
+            className="group relative inline-flex items-center gap-3 px-10 py-6 rounded-full bg-lime text-on-accent hover:text-black font-semibold text-lg overflow-hidden transition-colors duration-300"
             style={{ boxShadow: "0 0 40px rgb(var(--c-accent) / 0.35)" }}
           >
             <span className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
@@ -44,8 +44,8 @@ export const Footer = () => {
         <div className="grid md:grid-cols-3 gap-10 pt-12 border-t border-white/10">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-9 h-9 rounded-xl bg-lime flex items-center justify-center font-bold text-black text-sm">
-                AM
+              <div className="brand-mark w-9 h-9 rounded-xl bg-lime flex items-center justify-center font-bold text-on-accent text-sm">
+                <span>AM</span>
               </div>
               <span className="font-medium">Ankit Maurya</span>
             </div>

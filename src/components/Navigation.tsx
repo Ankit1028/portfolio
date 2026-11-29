@@ -32,24 +32,24 @@ export const Navigation = () => {
 
   return (
     <header className="sticky top-4 z-50 px-4 sm:px-6 pt-4">
-      <nav aria-label="Main" className="flex items-center justify-between gap-4">
+      <nav aria-label="Main" className="site-nav flex items-center justify-between gap-4">
         {/* Logo */}
         <div className="flex items-center gap-3">
-          <a href="#home" onClick={(e) => { e.preventDefault(); scrollTo("#home"); }} aria-label="Back to top" className="w-11 h-11 rounded-xl bg-lime flex items-center justify-center font-bold text-black text-lg">
-            AM
+          <a href="#home" onClick={(e) => { e.preventDefault(); scrollTo("#home"); }} aria-label="Back to top" className="brand-mark w-11 h-11 rounded-xl bg-lime flex items-center justify-center font-bold text-on-accent text-lg">
+            <span>AM</span>
           </a>
           <span className="mono-label hidden sm:inline">Ankit / Portfolio</span>
         </div>
 
         {/* Center pill nav */}
-        <div className="hidden lg:flex items-center gap-1 px-2 py-2 rounded-full bg-white/5 backdrop-blur-glass border border-white/10">
+        <div className="nav-pill hidden lg:flex items-center gap-1 px-2 py-2 rounded-full bg-white/5 backdrop-blur-glass border border-white/10">
           {NAV_ITEMS.filter((item) => item.href !== "#contact").map((item) => (
             <button
               key={item.label}
               onClick={() => scrollTo(item.href)}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                 active === item.href
-                  ? "bg-lime text-black"
+                  ? "is-active bg-lime text-on-accent"
                   : "text-white/70 hover:text-white"
               }`}
             >
@@ -69,7 +69,7 @@ export const Navigation = () => {
           <ThemeSwitcher />
           <button
             onClick={() => scrollTo("#contact")}
-            className="hidden sm:inline-block px-5 py-2 rounded-full bg-white text-black text-sm font-semibold hover:bg-lime transition-colors"
+            className="nav-cta hidden sm:inline-block px-5 py-2 rounded-full bg-white text-black text-sm font-semibold hover:bg-lime hover:text-on-accent transition-colors"
           >
             Contact
           </button>
@@ -98,7 +98,7 @@ export const Navigation = () => {
                 key={item.label}
                 onClick={() => scrollTo(item.href)}
                 className={`block w-full text-left px-4 py-3 rounded-2xl text-sm font-medium ${
-                  active === item.href ? "bg-lime text-black" : "text-white/70"
+                  active === item.href ? "bg-lime text-on-accent" : "text-white/70"
                 }`}
               >
                 {item.label}
