@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import {
   COLORS,
   COLOR_STORAGE_KEY,
@@ -35,6 +36,53 @@ const crossFade = () => {
   window.setTimeout(() => root.classList.remove("theme-transition"), 450);
 };
 
+const RIPPLE_MS = 650;
+let rippleCount = 0;
+
+/**
+ * Reveal an appearance change as a circle growing out of `origin` (the clicked
+ * button). Falls back to a cross-fade where View Transitions aren't supported,
+ * and to an (effectively instant) change when the OS asks for reduced motion.
+ */
+const ripple = (apply: () => void, origin?: Element) => {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!origin || reduced || typeof document.startViewTransition !== "function") {
+    crossFade();
+    apply();
+    return;
+  }
+
+  // Use the button's centre rather than the pointer so keyboard selection works too
+  const rect = origin.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+  const root = document.documentElement;
+  const token = String(++rippleCount);
+  root.dataset.ripple = token;
+  const transition = document.startViewTransition(() => flushSync(apply));
+  transition.finished.finally(() => {
+    // A newer ripple may have started; only the latest one cleans up
+    if (root.dataset.ripple === token) delete root.dataset.ripple;
+  });
+  transition.ready
+    .then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        {
+          duration: RIPPLE_MS,
+          easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+          fill: "both",
+          pseudoElement: "::view-transition-new(root)",
+        }
+      );
+    })
+    .catch(() => {
+      /* skipped, e.g. by a quick second click; the new look is still applied */
+    });
+};
+
 /** Theme (style) and color (accent) are independent and persisted separately. */
 export const useAppearance = () => {
   const [theme, setThemeState] = useState<ThemeId>(() => read(THEME_STORAGE_KEY, THEMES, DEFAULT_THEME));
@@ -48,16 +96,22 @@ export const useAppearance = () => {
     document.documentElement.dataset.color = color;
   }, [color]);
 
-  const setTheme = useCallback((next: ThemeId) => {
-    crossFade();
+  const setTheme = useCallback((next: ThemeId, origin?: Element) => {
+    if (document.documentElement.dataset.theme === next) return;
     write(THEME_STORAGE_KEY, next);
-    setThemeState(next);
+    ripple(() => {
+      document.documentElement.dataset.theme = next;
+      setThemeState(next);
+    }, origin);
   }, []);
 
-  const setColor = useCallback((next: ColorId) => {
-    crossFade();
+  const setColor = useCallback((next: ColorId, origin?: Element) => {
+    if (document.documentElement.dataset.color === next) return;
     write(COLOR_STORAGE_KEY, next);
-    setColorState(next);
+    ripple(() => {
+      document.documentElement.dataset.color = next;
+      setColorState(next);
+    }, origin);
   }, []);
 
   return { theme, setTheme, themes: THEMES, color, setColor, colors: COLORS };

@@ -1,5 +1,6 @@
+import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 import { motion } from "framer-motion";
-import { EXPERIENCES, EDUCATION } from "@/constants/experience.constants";
+import { EDUCATION } from "@/constants/experience.constants";
 
 export const Experience = () => {
   return (
@@ -21,42 +22,7 @@ export const Experience = () => {
       </motion.div>
 
       <div className="grid lg:grid-cols-5 gap-8">
-        <div className="lg:col-span-3 space-y-4">
-          {EXPERIENCES.map((exp, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="glass-card-lg p-6 lg:p-8"
-            >
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
-                <div>
-                  <div className="mono-label mb-2">0{i + 1} / role</div>
-                  <h3 className="text-2xl font-light tracking-tight">
-                    {exp.role}
-                  </h3>
-                  <div className="text-white/60">{exp.company}</div>
-                </div>
-                <div className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-white/70 h-fit">
-                  {exp.period}
-                </div>
-              </div>
-
-              <p className="text-white/60 mb-4">{exp.description}</p>
-
-              <ul className="space-y-2">
-                {exp.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-3 text-white/80 text-sm">
-                    <span className="w-1.5 h-1.5 rounded-full bg-lime mt-2 shrink-0" />
-                    {h}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
-        </div>
+        <ExperienceTimeline />
 
         {/* Education — accent card */}
         <motion.div

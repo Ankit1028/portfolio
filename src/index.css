@@ -881,6 +881,22 @@
   font-family: var(--font-display), sans-serif;
 }
 
+/* Theme ripple: use-theme.ts clips the new view to a growing circle, so turn
+   off the browser's default cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Colors must switch at once inside the circle, not fade in late */
+html[data-ripple],
+html[data-ripple] *,
+html[data-ripple] *::before,
+html[data-ripple] *::after {
+  transition: none !important;
+}
+
 /* Respect the OS "reduce motion" setting for CSS animations too */
 @media (prefers-reduced-motion: reduce) {
   *,

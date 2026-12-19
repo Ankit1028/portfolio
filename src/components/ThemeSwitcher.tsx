@@ -60,7 +60,7 @@ export const ThemeSwitcher = () => {
                     key={t.id}
                     role="radio"
                     aria-checked={active}
-                    onClick={() => setTheme(t.id)}
+                    onClick={(e) => setTheme(t.id, e.currentTarget)}
                     className={`w-full flex items-center gap-3 p-2 rounded-2xl text-left transition-colors ${
                       active ? "bg-white/10" : "hover:bg-white/5"
                     }`}
@@ -103,7 +103,7 @@ export const ThemeSwitcher = () => {
                     aria-checked={active}
                     aria-label={c.name}
                     title={c.name}
-                    onClick={() => setColor(c.id)}
+                    onClick={(e) => setColor(c.id, e.currentTarget)}
                     className={`relative aspect-square rounded-full transition-transform hover:scale-110 ${
                       active ? "ring-2 ring-white ring-offset-2 ring-offset-obsidian" : "ring-1 ring-white/15"
                     }`}
