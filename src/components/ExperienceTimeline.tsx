@@ -42,12 +42,12 @@ export const ExperienceTimeline = () => {
       {/* Rail: starts at the first marker, ends with the last card */}
       <div ref={railRef} aria-hidden className="absolute left-[7px] top-10 bottom-0 w-0.5 rounded-full bg-white/10">
         <motion.div
-          className="absolute inset-0 origin-top rounded-full bg-lime"
+          className="timeline-line absolute inset-0 origin-top rounded-full bg-lime"
           style={{ scaleY: reducedMotion ? 1 : progress }}
         />
         {!reducedMotion && (
           <motion.div
-            className="absolute left-1/2 -ml-1 -mt-1 w-2 h-2 rounded-full bg-lime"
+            className="timeline-tip absolute left-1/2 -ml-1 -mt-1 w-2 h-2 rounded-full bg-lime"
             style={{ top: tipTop, boxShadow: "0 0 16px 4px rgb(var(--c-accent) / 0.6)" }}
           />
         )}
@@ -64,7 +64,7 @@ export const ExperienceTimeline = () => {
                   markerRefs.current[i] = el;
                 }}
                 aria-hidden
-                className={`absolute left-0 top-8 w-4 h-4 rounded-full border-2 transition-all duration-300 ${
+                className={`timeline-marker absolute left-0 top-8 w-4 h-4 rounded-full border-2 transition-all duration-300 ${
                   lit ? "bg-lime border-lime" : "bg-obsidian border-white/25"
                 }`}
                 style={lit ? { boxShadow: "0 0 14px rgb(var(--c-accent) / 0.6)" } : undefined}
@@ -74,7 +74,7 @@ export const ExperienceTimeline = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
-                className={`glass-card-lg p-6 lg:p-8 ${current ? "!border-lime/50" : ""}`}
+                className={`glass-card-lg p-6 lg:p-8 ${current ? "is-current !border-lime/50" : ""}`}
               >
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
                   <div>

@@ -16,12 +16,8 @@ const Index = () => {
         <div className="absolute inset-0 grid-bg pointer-events-none z-0" />
         <div className="absolute inset-0 noise-overlay pointer-events-none z-0" />
 
-        {/* Noir-only layers (hidden in other themes via CSS) */}
-        <div className="theme-stars" aria-hidden>
-          <span className="theme-stars__layer theme-stars__layer--1" />
-          <span className="theme-stars__layer theme-stars__layer--2" />
-        </div>
-        <div className="theme-topblur" aria-hidden />
+        {/* Cybercore-only grid horizon (hidden in other themes via CSS) */}
+        <div className="theme-backdrop" aria-hidden><span /></div>
 
         {/* Ambient glow spheres */}
         <div className="glow-sphere glow-lime w-[600px] h-[600px] -top-40 -right-40 opacity-70" />

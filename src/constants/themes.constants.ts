@@ -1,54 +1,29 @@
 /* Appearance is two independent choices. Values live in src/index.css:
    themes under [data-theme="<id>"], colors under [data-color="<id>"].
-   Keep the preview hexes here in sync with those blocks. */
+   Keep the color hexes here in sync with those blocks. */
 
-export type ThemeId = "glass" | "noir" | "daylight";
+export type ThemeId = "glass" | "cyber" | "brutal";
 export type ColorId = "lime" | "crimson" | "violet" | "ember" | "ocean" | "cobalt";
 
 export interface ThemeOption {
   id: ThemeId;
-  name: string;
-  description: string;
-  /** Picker preview: [background, surface, text] */
-  preview: [string, string, string];
-  /** Fonts used by the preview "Aa" glyph */
-  font: string;
-  dark: boolean;
+  /** Use the bright accent variants (false = the deeper ones, for accent-coloured text on light pages) */
+  brightAccent: boolean;
 }
 
 export interface ColorOption {
   id: ColorId;
   name: string;
-  /** Accent as shown on dark themes / on light themes */
+  /** Bright accent / deeper accent */
   dark: string;
   light: string;
 }
 
+/** The nav's switch button steps through these in order. */
 export const THEMES: ThemeOption[] = [
-  {
-    id: "glass",
-    name: "Glass",
-    description: "Obsidian glass, italic gradients",
-    preview: ["#000000", "#0c0c0c", "#ebebeb"],
-    font: "'Space Grotesk', sans-serif",
-    dark: true,
-  },
-  {
-    id: "noir",
-    name: "Noir",
-    description: "Bold Manrope, spinning borders",
-    preview: ["#000000", "#090809", "#f4f4f5"],
-    font: "'Manrope', sans-serif",
-    dark: true,
-  },
-  {
-    id: "daylight",
-    name: "Daylight",
-    description: "Warm paper, light mode",
-    preview: ["#e8e4da", "#f7f4ed", "#161618"],
-    font: "'Space Grotesk', sans-serif",
-    dark: false,
-  },
+  { id: "glass", brightAccent: true },
+  { id: "cyber", brightAccent: true },
+  { id: "brutal", brightAccent: true },
 ];
 
 export const COLORS: ColorOption[] = [

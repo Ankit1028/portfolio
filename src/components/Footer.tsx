@@ -31,7 +31,7 @@ export const Footer = () => {
           </h2>
           <button
             onClick={() => scrollTo("contact")}
-            className="group relative inline-flex items-center gap-3 px-10 py-6 rounded-full bg-lime text-on-accent hover:text-black font-semibold text-lg overflow-hidden transition-colors duration-300"
+            className="footer-cta group relative inline-flex items-center gap-3 px-10 py-6 rounded-full bg-lime text-on-accent hover:text-black font-semibold text-lg overflow-hidden transition-colors duration-300"
             style={{ boxShadow: "0 0 40px rgb(var(--c-accent) / 0.35)" }}
           >
             <span className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300" />

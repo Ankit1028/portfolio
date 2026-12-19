@@ -5,7 +5,7 @@ A dark-first glassmorphism design where the visual **theme** and the accent **co
 
 ## Features
 
-- 🎨 **Theme × color**: pick a theme (Glass, Noir, or Daylight) and, separately, an accent color (Lime, Crimson, Violet, Ember, Ocean, or Cobalt), giving 18 combinations. Use the palette button in the nav. Both choices are saved, and the page loads straight into them without flashing the defaults.
+- 🎨 **Theme × color**: pick a theme (Glass, Cybercore, or Neobrutalism) and, separately, an accent color (Lime, Crimson, Violet, Ember, Ocean, or Cobalt), giving 18 combinations. The nav has one button to switch theme and one to pick a color. Both choices are saved, and the page loads straight into them without flashing the defaults.
 - 📱 **Responsive**: shell layout, bento grids, and a mobile menu
 - 🎭 **Motion**: Framer Motion entrance animations that respect the OS *reduce motion* setting
 - ✉️ **Contact form** that opens the visitor's mail app, pre-filled and addressed to you. No backend is needed.
@@ -38,7 +38,7 @@ All content lives in `src/constants/`:
 | `experience.constants.ts` | Work history and education. Years of experience is computed from `CAREER_START`. |
 | `skills.constants.ts` | Skill groups and icons |
 | `services.constants.ts`, `about.constants.ts` | Services and "what I do" list |
-| `themes.constants.ts` | Theme and color options shown in the picker |
+| `themes.constants.ts` | Theme order and accent color options |
 
 Put your resume in `public/` (e.g. `public/Ankit_Maurya_Resume.pdf`) and set `resumeUrl: "/Ankit_Maurya_Resume.pdf"`.
 
@@ -46,7 +46,7 @@ Put your resume in `public/` (e.g. `public/Ankit_Maurya_Resume.pdf`) and set `re
 
 Appearance is two independent layers in `src/index.css`:
 
-- **Theme** (`[data-theme="..."]`): background, text, fonts, and any style rules, such as Noir's spinning button borders. A theme picks the dark (`-d`) or light (`-l`) variant of the active color.
+- **Theme** (`[data-theme="..."]`): background, text, fonts, and any style rules, such as Cybercore's cut corners. A theme picks the dark (`-d`) or light (`-l`) variant of the active color.
 - **Color** (`[data-color="..."]`): the accent and secondary accent, plus the text color used on top of the accent, each with a dark-theme and a light-theme variant.
 
 To add one: copy a block in `src/index.css`, add an entry to `THEMES` or `COLORS` in `src/constants/themes.constants.ts`, and add the id to the inline script in `index.html`.

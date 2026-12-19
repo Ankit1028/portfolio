@@ -105,14 +105,14 @@ export const Navigation = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="lg:hidden mt-3 p-4 rounded-3xl bg-obsidian/95 backdrop-blur-glass border border-white/10"
+            className="mobile-menu lg:hidden mt-3 p-4 rounded-3xl bg-obsidian/95 backdrop-blur-glass border border-white/10"
           >
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.label}
                 onClick={() => scrollTo(item.href)}
                 className={`block w-full text-left px-4 py-3 rounded-2xl text-sm font-medium ${
-                  active === item.href ? "bg-lime text-on-accent" : "text-white/70"
+                  active === item.href ? "is-active bg-lime text-on-accent" : "text-white/70"
                 }`}
               >
                 {item.label}
