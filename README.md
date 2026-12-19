@@ -17,7 +17,7 @@ React 18 · TypeScript · Vite · Tailwind CSS · Framer Motion · Lucide & Reac
 
 ## Getting Started
 
-Requires Node.js 18+.
+Requires Node.js 20+.
 
 ```sh
 npm install

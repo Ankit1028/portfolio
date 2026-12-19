@@ -8,6 +8,15 @@ import { PROFILE } from "@/constants/profile.constants";
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [active, setActive] = useState<string>("#home");
+  const [scrolled, setScrolled] = useState(false);
+
+  // Once content scrolls beneath the sticky nav, give it a solid backing so it stays readable
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -32,7 +41,12 @@ export const Navigation = () => {
 
   return (
     <header className="sticky top-4 z-50 px-4 sm:px-6 pt-4">
-      <nav aria-label="Main" className="site-nav flex items-center justify-between gap-4">
+      <nav
+        aria-label="Main"
+        className={`site-nav flex items-center justify-between gap-4 -mx-2 p-2 rounded-3xl border transition-colors duration-300 ${
+          scrolled ? "bg-obsidian/95 border-white/10" : "border-transparent"
+        }`}
+      >
         {/* Logo */}
         <div className="flex items-center gap-3">
           <a href="#home" onClick={(e) => { e.preventDefault(); scrollTo("#home"); }} aria-label="Back to top" className="brand-mark w-11 h-11 rounded-xl bg-lime flex items-center justify-center font-bold text-on-accent text-lg">
@@ -91,7 +105,7 @@ export const Navigation = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="lg:hidden mt-3 p-4 rounded-3xl bg-white/5 backdrop-blur-glass border border-white/10"
+            className="lg:hidden mt-3 p-4 rounded-3xl bg-obsidian/95 backdrop-blur-glass border border-white/10"
           >
             {NAV_ITEMS.map((item) => (
               <button
