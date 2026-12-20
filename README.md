@@ -36,6 +36,7 @@ All content lives in `src/constants/`:
 | `profile.constants.ts` | Name, email, resume, GitHub/LinkedIn/Twitter, availability. **Anything left empty is hidden on the site.** |
 | `projects.constants.ts` | Project cards. Set `link` to make a card clickable. |
 | `experience.constants.ts` | Work history and education. Years of experience is computed from `CAREER_START`. |
+| `hero.constants.ts` | The hero headline for each theme, and the Neobrutalism stickers |
 | `skills.constants.ts` | Skill groups and icons |
 | `services.constants.ts`, `about.constants.ts` | Services and "what I do" list |
 | `themes.constants.ts` | Theme order and accent color options |

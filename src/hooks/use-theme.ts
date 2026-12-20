@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import {
   COLORS,
@@ -83,36 +83,41 @@ const ripple = (apply: () => void, origin?: Element) => {
     });
 };
 
+/* One shared store, so the nav buttons and the hero always agree on the theme */
+let appearance: { theme: ThemeId; color: ColorId } = {
+  theme: read(THEME_STORAGE_KEY, THEMES, DEFAULT_THEME),
+  color: read(COLOR_STORAGE_KEY, COLORS, DEFAULT_COLOR),
+};
+const listeners = new Set<() => void>();
+
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+};
+
+const commit = (change: Partial<typeof appearance>) => {
+  appearance = { ...appearance, ...change };
+  document.documentElement.dataset.theme = appearance.theme;
+  document.documentElement.dataset.color = appearance.color;
+  listeners.forEach((listener) => listener());
+};
+
+const setTheme = (next: ThemeId, origin?: Element) => {
+  if (appearance.theme === next) return;
+  write(THEME_STORAGE_KEY, next);
+  ripple(() => commit({ theme: next }), origin);
+};
+
+const setColor = (next: ColorId, origin?: Element) => {
+  if (appearance.color === next) return;
+  write(COLOR_STORAGE_KEY, next);
+  ripple(() => commit({ color: next }), origin);
+};
+
 /** Theme (style) and color (accent) are independent and persisted separately. */
 export const useAppearance = () => {
-  const [theme, setThemeState] = useState<ThemeId>(() => read(THEME_STORAGE_KEY, THEMES, DEFAULT_THEME));
-  const [color, setColorState] = useState<ColorId>(() => read(COLOR_STORAGE_KEY, COLORS, DEFAULT_COLOR));
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
-
-  useEffect(() => {
-    document.documentElement.dataset.color = color;
-  }, [color]);
-
-  const setTheme = useCallback((next: ThemeId, origin?: Element) => {
-    if (document.documentElement.dataset.theme === next) return;
-    write(THEME_STORAGE_KEY, next);
-    ripple(() => {
-      document.documentElement.dataset.theme = next;
-      setThemeState(next);
-    }, origin);
-  }, []);
-
-  const setColor = useCallback((next: ColorId, origin?: Element) => {
-    if (document.documentElement.dataset.color === next) return;
-    write(COLOR_STORAGE_KEY, next);
-    ripple(() => {
-      document.documentElement.dataset.color = next;
-      setColorState(next);
-    }, origin);
-  }, []);
-
+  const { theme, color } = useSyncExternalStore(subscribe, () => appearance);
   return { theme, setTheme, themes: THEMES, color, setColor, colors: COLORS };
 };

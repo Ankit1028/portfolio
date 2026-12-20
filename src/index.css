@@ -686,6 +686,11 @@
 [data-theme="brutal"] #skills .magic-bento > :nth-child(4n + 4) { --fill: rgb(200 245 206); }
 [data-theme="brutal"] #home .glass-card-lg { --fill: rgb(191 228 255); }
 [data-theme="brutal"] #home .glass-card { --fill: rgb(var(--c-paper)); }
+/* Keep the sticker board still while people drag on it */
+[data-theme="brutal"] .hero-board:hover {
+  translate: none;
+  box-shadow: 6px 6px 0 rgb(var(--c-ink));
+}
 [data-theme="brutal"] #contact .glass-card-lg { --fill: rgb(255 214 232); }
 
 [data-theme="brutal"] :is(.neon-button, .ghost-button, .nav-cta, .footer-cta) {

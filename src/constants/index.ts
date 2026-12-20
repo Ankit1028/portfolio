@@ -9,3 +9,4 @@ export * from "./contact.constants";
 
 export * from "./profile.constants";
 export * from "./themes.constants";
+export * from "./hero.constants";
