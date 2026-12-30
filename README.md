@@ -75,4 +75,4 @@ Any static host works (Vercel, Netlify, Cloudflare Pages, GitHub Pages):
 - Build command: `npm run build`
 - Output directory: `dist`
 
-After deploying, fill in the `og:image`, `og:url`, and canonical tags marked `TODO` in `index.html`.
+The live site is https://www.ankkit.cv/. If the domain changes, update it in `index.html`, `public/robots.txt`, and `public/sitemap.xml`. The link preview image is `public/og-image.png` (1200x630).
