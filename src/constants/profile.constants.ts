@@ -10,6 +10,13 @@ export const PROFILE = {
   /** Public contact email. Powers the contact form (opens the visitor's mail app) and the email icon. */
   email: "28ankitmaurya@gmail.com",
 
+  /**
+   * Sends contact messages straight from the page. Get a free access key for your
+   * email at https://web3forms.com and paste it here (it is meant to be public).
+   * While empty, the form opens the visitor's email app instead.
+   */
+  contactFormKey: "",
+
   /** Path to your resume in /public, e.g. "/Ankit_Maurya_Resume.pdf". Hidden until set. */
   resumeUrl: "/Ankit_Maurya_Resume.pdf",
 
@@ -19,4 +26,4 @@ export const PROFILE = {
 
   /** Short status shown in the nav, e.g. "Open to opportunities". Hidden when empty. */
   availability: "",
-} as const;
+} satisfies Record<string, string>;

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
@@ -7,10 +8,27 @@ import { Experience } from "@/components/Experience";
 import { Skills } from "@/components/Skills";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
+import { Tunnel } from "@/components/Tunnel";
+import { useAppearance } from "@/hooks/use-theme";
+
+// Loaded only when the theme is in use, as it brings GSAP with it
+const BeaconScene = lazy(() => import("@/components/BeaconScene"));
+
+/** From here on the page is one long zoom */
+const TUNNEL = [
+  { id: "projects", label: "Projects", content: <Projects /> },
+  { id: "services", label: "Services", content: <Services /> },
+  { id: "experience", label: "Experience", content: <Experience /> },
+  { id: "skills", label: "Skills", content: <Skills /> },
+  { id: "contact", label: "Contact", content: <Contact /> },
+];
 
 const Index = () => {
+  const { theme } = useAppearance();
+
   return (
-    <div className="min-h-screen bg-black p-2 sm:p-4">
+    <div className="theme-page min-h-screen bg-black p-2 sm:p-4">
+      <a href="#main" className="skip-link">Skip to content</a>
       <div className="theme-shell max-w-[1600px] mx-auto bg-obsidian rounded-shell ring-1 ring-white/10 shadow-2xl overflow-clip relative">
         {/* Grid + noise ambient layer */}
         <div className="absolute inset-0 grid-bg pointer-events-none z-0" />
@@ -25,14 +43,14 @@ const Index = () => {
 
         <div className="relative z-10">
           <Navigation />
-          <main>
-            <section id="home" aria-label="Introduction" className="scroll-mt-24"><Hero /></section>
-            <section id="about" aria-label="About" className="scroll-mt-24"><About /></section>
-            <section id="services" aria-label="Services" className="scroll-mt-24"><Services /></section>
-            <section id="projects" aria-label="Projects" className="scroll-mt-24"><Projects /></section>
-            <section id="experience" aria-label="Experience" className="scroll-mt-24"><Experience /></section>
-            <section id="skills" aria-label="Skills" className="scroll-mt-24"><Skills /></section>
-            <section id="contact" aria-label="Contact" className="scroll-mt-24"><Contact /></section>
+          <main id="main" tabIndex={-1}>
+            {/* Hero and About share one backdrop in the Beacon theme */}
+            <div className="opening">
+              {theme === "beacon" && <Suspense fallback={null}><BeaconScene /></Suspense>}
+              <section id="home" aria-label="Introduction" className="scroll-mt-24"><Hero /></section>
+              <section id="about" aria-label="About" className="scroll-mt-24"><About /></section>
+            </div>
+            <Tunnel sections={TUNNEL} />
           </main>
           <Footer />
         </div>

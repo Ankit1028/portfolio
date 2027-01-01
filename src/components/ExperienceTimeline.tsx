@@ -3,25 +3,44 @@
  * marker lights up when the line reaches it, and the latest one is highlighted.
  * With reduced motion on, the line is simply shown complete.
  */
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
+  useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
-  useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
 import { EXPERIENCES } from "@/constants/experience.constants";
 
+/** Highlights shown on phones before "Show more" */
+const SHORT = 2;
+
 export const ExperienceTimeline = () => {
   const railRef = useRef<HTMLDivElement>(null);
   const markerRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [reached, setReached] = useState(-1);
+  const [expanded, setExpanded] = useState<number[]>([]);
   const reducedMotion = useReducedMotion();
 
-  const { scrollYProgress } = useScroll({ target: railRef, offset: ["start 65%", "end 65%"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
+  // How much of the rail has passed a line 65% down the screen. Measured from where it
+  // really is, because the section is held in place while it zooms in (Tunnel.tsx)
+  const passed = useMotionValue(0);
+  useEffect(() => {
+    const onScroll = () => {
+      const rail = railRef.current?.getBoundingClientRect();
+      if (rail?.height) passed.set(Math.min(1, Math.max(0, (window.innerHeight * 0.65 - rail.top) / rail.height)));
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [passed]);
+  const progress = useSpring(passed, { stiffness: 140, damping: 30, restDelta: 0.001 });
   const tipTop = useTransform(progress, (p) => `${Math.min(Math.max(p, 0), 1) * 100}%`);
 
   useMotionValueEvent(progress, "change", (p) => {
@@ -78,13 +97,13 @@ export const ExperienceTimeline = () => {
               >
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
                   <div>
-                    <div className="mono-label mb-2">0{i + 1} / role</div>
+                    <div className="mono-label code-mark mb-2">0{i + 1} / role</div>
                     <h3 className="text-2xl font-light tracking-tight">
                       {exp.role}
                     </h3>
                     <div className="text-white/60">{exp.company}</div>
                   </div>
-                  <div className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-white/70 h-fit">
+                  <div className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-white/70 h-fit self-start shrink-0">
                     {exp.period}
                   </div>
                 </div>
@@ -92,13 +111,22 @@ export const ExperienceTimeline = () => {
                 <p className="text-white/60 mb-4">{exp.description}</p>
 
                 <ul className="space-y-2">
-                  {exp.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-3 text-white/80 text-sm">
+                  {exp.highlights.map((h, n) => (
+                    <li key={h} className={`items-start gap-3 text-white/80 text-sm ${n < SHORT || expanded.includes(i) ? "flex" : "hidden sm:flex"}`}>
                       <span className="w-1.5 h-1.5 rounded-full bg-lime mt-2 shrink-0" />
                       {h}
                     </li>
                   ))}
                 </ul>
+                {exp.highlights.length > SHORT && !expanded.includes(i) && (
+                  <button
+                    type="button"
+                    onClick={() => setExpanded((open) => [...open, i])}
+                    className="sm:hidden min-h-11 mt-2 text-sm font-medium underline underline-offset-4"
+                  >
+                    Show {exp.highlights.length - SHORT} more<span className="sr-only"> about {exp.role}</span>
+                  </button>
+                )}
               </motion.div>
             </li>
           );

@@ -11,14 +11,14 @@ import {
   type ThemeId,
 } from "@/constants/themes.constants";
 
-const read = <T extends string>(key: string, valid: readonly { id: T }[], fallback: T): T => {
+const read = <T extends string>(key: string, valid: readonly { id: T }[]): T | null => {
   try {
     const v = localStorage.getItem(key);
     if (valid.some((o) => o.id === v)) return v as T;
   } catch {
     /* storage unavailable (private mode) */
   }
-  return fallback;
+  return null;
 };
 
 const write = (key: string, value: string) => {
@@ -84,9 +84,15 @@ const ripple = (apply: () => void, origin?: Element) => {
 };
 
 /* One shared store, so the nav buttons and the hero always agree on the theme */
+const initialTheme = read(THEME_STORAGE_KEY, THEMES) ?? DEFAULT_THEME;
+/** The visitor's own pick, or null while each theme shows its default accent */
+let pickedColor = read(COLOR_STORAGE_KEY, COLORS);
+const colorFor = (theme: ThemeId): ColorId =>
+  pickedColor ?? THEMES.find((t) => t.id === theme)?.defaultColor ?? DEFAULT_COLOR;
+
 let appearance: { theme: ThemeId; color: ColorId } = {
-  theme: read(THEME_STORAGE_KEY, THEMES, DEFAULT_THEME),
-  color: read(COLOR_STORAGE_KEY, COLORS, DEFAULT_COLOR),
+  theme: initialTheme,
+  color: colorFor(initialTheme),
 };
 const listeners = new Set<() => void>();
 
@@ -107,12 +113,13 @@ const commit = (change: Partial<typeof appearance>) => {
 const setTheme = (next: ThemeId, origin?: Element) => {
   if (appearance.theme === next) return;
   write(THEME_STORAGE_KEY, next);
-  ripple(() => commit({ theme: next }), origin);
+  ripple(() => commit({ theme: next, color: colorFor(next) }), origin);
 };
 
 const setColor = (next: ColorId, origin?: Element) => {
-  if (appearance.color === next) return;
+  pickedColor = next;
   write(COLOR_STORAGE_KEY, next);
+  if (appearance.color === next) return;
   ripple(() => commit({ color: next }), origin);
 };
 

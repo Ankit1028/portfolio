@@ -7,9 +7,9 @@ export const EXPERIENCES: Experience[] = [
     period: "Jun 2023 – Present",
     description: "Remote · Full-time. Full-stack across an enterprise healthcare portal and cross-platform mobile apps.",
     highlights: [
-      "Leading end-to-end development of an enterprise Hospital Information System (PHP, MySQL, JavaScript): OPD/IPD patient management, multi-step registration and billing, appointment scheduling, and department-wise role-based access for a live healthcare client.",
+      "Leading end-to-end development of an enterprise Hospital Information System (PHP, MySQL, JavaScript): outpatient and inpatient management, multi-step registration and billing, appointment scheduling, and department-wise role-based access for a live healthcare client.",
       "Architected and delivered 3+ React Native apps (iOS & Android) with geolocation tracking, background tasks, offline-first storage and native Java bridge modules.",
-      "Built reusable modules for 3DS payment gateways, Firebase Realtime DB, FCM push notifications and Google Maps SDK, cutting integration effort by ~20% per feature.",
+      "Built reusable modules for 3D Secure payment gateways, Firebase Realtime DB, push notifications (FCM) and Google Maps SDK, cutting integration effort by ~20% per feature.",
       "Drove a 30% reduction in production bugs through structured code reviews, modular architecture and better test coverage.",
       "Delivered pixel-perfect Figma-to-code UIs (<5% design deviation) with product and design teams in Agile sprints.",
     ],
@@ -42,7 +42,7 @@ export const EDUCATION: Education = {
   period: "2019 – 2023",
   location: "Delhi",
   cgpa: "8.49",
-  courses: ["DSA", "OS", "DBMS", "SE", "CN", "Web Development"],
+  courses: ["Data Structures & Algorithms", "Operating Systems", "Databases", "Software Engineering", "Computer Networks", "Web Development"],
 };
 
 /** Start of continuous professional work (Novoinvent internship, Dec 2022). Keeps "years of experience" current. */

@@ -74,7 +74,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     skills: [
       { name: "Redux Toolkit", icon: SiRedux },
       { name: "Context API", icon: SiReact },
-      { name: "Payment Gateways (3DS)", icon: TbPlugConnected },
+      { name: "Payment Gateways (3D Secure)", icon: TbPlugConnected },
       { name: "CI/CD", icon: TbArrowsShuffle },
     ],
   },

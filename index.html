@@ -11,8 +11,9 @@
           try { var v = localStorage.getItem(key); if (valid.indexOf(v) !== -1) return v; } catch (e) {}
           return fallback;
         }
-        root.setAttribute("data-theme", pick("portfolio-theme", ["glass", "cyber", "brutal"], "glass"));
-        root.setAttribute("data-color", pick("portfolio-color", ["lime", "crimson", "violet", "ember", "ocean", "cobalt"], "lime"));
+        var theme = pick("portfolio-theme", ["beacon", "glass", "cyber", "brutal"], "beacon");
+        root.setAttribute("data-theme", theme);
+        root.setAttribute("data-color", pick("portfolio-color", ["lime", "crimson", "violet", "ember", "ocean", "cobalt"], theme === "beacon" ? "ember" : "lime"));
       })();
     </script>
     <title>Ankit Maurya - Full-Stack Developer (Web & Mobile)</title>
@@ -22,7 +23,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Chakra+Petch:wght@400;500;600;700&family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Chakra+Petch:wght@400;500;600;700&family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=Host+Grotesk:wght@300..700&display=swap" rel="stylesheet">
 
     <meta property="og:title" content="Ankit Maurya - Full-Stack Developer (Web & Mobile)" />
     <meta property="og:description" content="Full-stack developer building production web portals and React Native apps for iOS & Android." />
@@ -56,6 +57,19 @@
 
   <body>
     <div id="root"></div>
+    <noscript>
+      <div style="min-height: 100vh; box-sizing: border-box; padding: 4rem 1.5rem; background: #000; font: 1.125rem/1.6 system-ui, sans-serif; color: #ebebeb">
+        <h1>Ankit Maurya</h1>
+        <p>Full-stack developer in Delhi building production web portals and React Native apps for iOS &amp; Android.</p>
+        <p>
+          <a style="color: #ccff00" href="mailto:28ankitmaurya@gmail.com">Email</a> ·
+          <a style="color: #ccff00" href="https://github.com/Ankit1028">GitHub</a> ·
+          <a style="color: #ccff00" href="https://www.linkedin.com/in/ankitmaurya28/">LinkedIn</a> ·
+          <a style="color: #ccff00" href="/Ankit_Maurya_Resume.pdf">Resume (PDF)</a>
+        </p>
+        <p>The full site needs JavaScript.</p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

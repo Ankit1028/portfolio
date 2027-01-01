@@ -1,8 +1,14 @@
+import { Slashes } from "@/components/Slashes";
 import { motion } from "framer-motion";
-import { ABOUT_SKILLS } from "@/constants/about.constants";
+import { AboutConsole } from "@/components/AboutConsole";
+import { ABOUT_SKILLS, ABOUT_TEXT } from "@/constants/about.constants";
+import { useAppearance } from "@/hooks/use-theme";
 import { EDUCATION, YEARS_OF_EXPERIENCE } from "@/constants/experience.constants";
 
 export const About = () => {
+  const { theme } = useAppearance();
+  if (theme === "beacon") return <AboutConsole />;
+
   // Every number here is derived from real data in /constants.
   const stats = [
     { value: `${YEARS_OF_EXPERIENCE}+`, label: "Years building software professionally", accent: false },
@@ -22,7 +28,7 @@ export const About = () => {
           className="space-y-6"
         >
           <div className="status-tag">
-            <span className="status-dot" /> // About
+            <span className="status-dot" /> <Slashes /> About
           </div>
           <h2 className="text-5xl lg:text-7xl font-light tracking-[-0.05em] leading-[0.95]">
             Building digital{" "}
@@ -30,15 +36,11 @@ export const About = () => {
             end-to-end.
           </h2>
           <p className="text-lg text-white/60 leading-relaxed max-w-xl">
-            I own the full lifecycle, from system design and database
-            architecture to frontend implementation and deployment. Right now
-            I'm leading an enterprise Hospital Information System for a live
-            healthcare client, alongside cross-platform mobile apps with
-            payments, Firebase and REST APIs.
+            {ABOUT_TEXT}
           </p>
 
           <div className="pt-4 space-y-3">
-            <div className="mono-label">// what I do</div>
+            <div className="mono-label"><Slashes /> what I do</div>
             <ul className="space-y-2">
               {ABOUT_SKILLS.map((s) => (
                 <li key={s} className="flex items-center gap-3 text-white/80">

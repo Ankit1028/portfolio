@@ -1,10 +1,11 @@
+import { Slashes } from "@/components/Slashes";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Palette, Shapes } from "lucide-react";
 import { useAppearance } from "@/hooks/use-theme";
 
 const ICON_BUTTON =
-  "p-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-glass text-white/80 hover:text-lime hover:border-lime/40 transition-colors";
+  "h-11 min-w-11 inline-flex items-center justify-center gap-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-glass text-white/80 hover:text-lime hover:border-lime/40 transition-colors";
 
 /** Two nav buttons: one steps to the next theme (style), one opens the accent color picker. */
 export const ThemeSwitcher = () => {
@@ -36,11 +37,12 @@ export const ThemeSwitcher = () => {
     <div ref={ref} className="relative flex items-center gap-2 sm:gap-3">
       <button
         onClick={(e) => setTheme(nextTheme.id, e.currentTarget)}
-        aria-label={`Switch theme (${themeIndex + 1} of ${themes.length})`}
-        title="Switch theme"
-        className={ICON_BUTTON}
+        aria-label={`Change look (${themeIndex + 1} of ${themes.length})`}
+        title="Change look"
+        className={`${ICON_BUTTON} xl:px-4`}
       >
         <Shapes className="w-5 h-5" aria-hidden />
+        <span className="hidden xl:inline text-sm font-medium">Change look</span>
       </button>
 
       <button
@@ -66,7 +68,7 @@ export const ThemeSwitcher = () => {
             className="theme-popover absolute -right-12 sm:right-0 top-full mt-3 w-60 sm:w-72 p-3 rounded-3xl bg-obsidian/95 backdrop-blur-glass border border-white/10 shadow-2xl origin-top-right"
           >
             <div className="flex items-center justify-between px-2 pb-3">
-              <span className="mono-label">// Color</span>
+              <span className="mono-label"><Slashes /> Color</span>
               <span className="text-xs text-white/60">{activeColor.name}</span>
             </div>
             <div role="radiogroup" aria-label="Accent color" className="grid grid-cols-6 gap-2 px-1 pb-1">

@@ -1,46 +1,61 @@
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "@/constants/navigation.constants";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
+import { scrollToSection, sectionTop } from "@/lib/utils";
 import { PROFILE } from "@/constants/profile.constants";
 
 export const Navigation = () => {
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [active, setActive] = useState<string>("#home");
   const [scrolled, setScrolled] = useState(false);
 
-  // Once content scrolls beneath the sticky nav, give it a solid backing so it stays readable
+  // Once content scrolls beneath the sticky nav, give it a solid backing so it
+  // stays readable, and mark the section that fills the screen
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const line = window.scrollY + window.innerHeight * 0.4;
+      const reached = NAV_ITEMS.filter(({ href }) => {
+        const section = document.querySelector<HTMLElement>(href);
+        return section && sectionTop(section) <= line;
+      });
+      setActive(reached.at(-1)?.href ?? "#home");
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // The phone menu closes on Escape or a tap anywhere else
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(`#${e.target.id}`);
-        });
-      },
-      { rootMargin: "-30% 0px -60% 0px" }
-    );
-    NAV_ITEMS.forEach(({ href }) => {
-      const el = document.querySelector(href);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, []);
+    if (!isOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setIsOpen(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setIsOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isOpen]);
 
   const scrollTo = (href: string) => {
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+    scrollToSection(href.slice(1));
     setIsOpen(false);
   };
 
   return (
-    <header className="sticky top-4 z-50 px-4 sm:px-6 pt-4">
+    <header ref={headerRef} className="sticky top-4 z-50 px-4 sm:px-6 pt-4">
       <nav
         aria-label="Main"
         className={`site-nav flex items-center justify-between gap-4 -mx-2 p-2 rounded-3xl border transition-colors duration-300 ${
@@ -61,6 +76,7 @@ export const Navigation = () => {
             <button
               key={item.label}
               onClick={() => scrollTo(item.href)}
+              aria-current={active === item.href ? "location" : undefined}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                 active === item.href
                   ? "is-active bg-lime text-on-accent"
@@ -83,14 +99,17 @@ export const Navigation = () => {
           <ThemeSwitcher />
           <button
             onClick={() => scrollTo("#contact")}
-            className="nav-cta hidden sm:inline-block px-5 py-2 rounded-full bg-white text-black text-sm font-semibold hover:bg-lime hover:text-on-accent transition-colors"
+            aria-current={active === "#contact" ? "location" : undefined}
+            className="nav-cta hidden sm:inline-block min-h-11 px-5 py-2 rounded-full bg-white text-black text-sm font-semibold hover:bg-lime hover:text-on-accent transition-colors"
           >
             Contact
           </button>
           <button
+            ref={menuButtonRef}
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-glass"
-            aria-label="Toggle menu"
+            className="lg:hidden w-11 h-11 grid place-items-center rounded-full bg-white/5 border border-white/10 backdrop-blur-glass"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-controls="site-menu"
             aria-expanded={isOpen}
           >
             {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -102,6 +121,7 @@ export const Navigation = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            id="site-menu"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
@@ -111,6 +131,7 @@ export const Navigation = () => {
               <button
                 key={item.label}
                 onClick={() => scrollTo(item.href)}
+                aria-current={active === item.href ? "location" : undefined}
                 className={`block w-full text-left px-4 py-3 rounded-2xl text-sm font-medium ${
                   active === item.href ? "is-active bg-lime text-on-accent" : "text-white/70"
                 }`}

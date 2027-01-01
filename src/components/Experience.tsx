@@ -1,3 +1,4 @@
+import { Slashes } from "@/components/Slashes";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 import { motion } from "framer-motion";
 import { EDUCATION } from "@/constants/experience.constants";
@@ -13,7 +14,7 @@ export const Experience = () => {
         className="max-w-3xl mb-16"
       >
         <div className="status-tag mb-6">
-          <span className="status-dot" /> // Experience
+          <span className="status-dot" /> <Slashes /> Experience
         </div>
         <h2 className="text-5xl lg:text-7xl font-light tracking-[-0.05em] leading-[0.95]">
           Where I've{" "}
@@ -35,7 +36,7 @@ export const Experience = () => {
           <div className="absolute inset-0 noise-overlay" />
           <div className="relative">
             <div className="mono-label mb-3" style={{ color: "rgb(var(--c-on-accent) / 0.6)" }}>
-              // Education
+              <Slashes /> Education
             </div>
             <h3 className="text-2xl font-medium tracking-tight mb-2">
               {EDUCATION.degree}
@@ -56,7 +57,7 @@ export const Experience = () => {
 
             <div>
               <div className="mono-label mb-2" style={{ color: "rgb(var(--c-on-accent) / 0.6)" }}>
-                // Coursework
+                <Slashes /> Coursework
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {EDUCATION.courses.map((c) => (

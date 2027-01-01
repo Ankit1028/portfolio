@@ -99,6 +99,19 @@
     color-scheme: light;
   }
 
+  /* Beacon: storm-dark dusk, cream type, one beam of accent light */
+  [data-theme="beacon"] {
+    --c-paper: 8 6 9;
+    --c-surface: 11 9 12;
+    --c-ink: 243 236 225;
+    --c-accent: var(--accent-d);
+    --c-accent-2: var(--accent-d);
+    --c-on-accent: 8 6 9;
+    --font-body: 'Host Grotesk';
+    --font-display: 'Host Grotesk';
+    color-scheme: dark;
+  }
+
   :root {
     --radius: 2.5rem;
     /* Per-theme radii (Tailwind rounded-card / -card-sm / -shell / -t-footer) */
@@ -113,6 +126,13 @@
     --r-card: 0;
     --r-card-sm: 0;
     --r-shell: 0;
+    --r-footer: 0;
+  }
+
+  [data-theme="beacon"] {
+    --r-card: 0.875rem;
+    --r-card-sm: 0.875rem;
+    --r-shell: 1rem;
     --r-footer: 0;
   }
 }
@@ -544,7 +564,7 @@
   clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
 }
 
-[data-theme="cyber"] :is(.neon-button, .ghost-button, .nav-cta, .footer-cta) {
+[data-theme="cyber"] :is(.neon-button, .ghost-button, .nav-cta) {
   --cut: 12px;
   border-radius: 0;
   text-transform: uppercase;
@@ -553,7 +573,7 @@
 }
 
 /* clip-path hides outer focus rings, so draw them inside */
-[data-theme="cyber"] :is(.neon-button, .nav-cta, .footer-cta, .ghost-button, a.glass-card-lg, a.rounded-card):focus-visible {
+[data-theme="cyber"] :is(.neon-button, .nav-cta, .ghost-button, a.glass-card-lg, a.rounded-card):focus-visible {
   outline: 2px solid rgb(var(--c-ink));
   outline-offset: -5px;
 }
@@ -693,7 +713,7 @@
 }
 [data-theme="brutal"] #contact .glass-card-lg { --fill: rgb(255 214 232); }
 
-[data-theme="brutal"] :is(.neon-button, .ghost-button, .nav-cta, .footer-cta) {
+[data-theme="brutal"] :is(.neon-button, .ghost-button, .nav-cta) {
   border: 3px solid rgb(var(--c-ink));
   border-radius: 0;
   box-shadow: 4px 4px 0 rgb(var(--c-ink)) !important; /* beats the footer button's inline glow */
@@ -710,13 +730,13 @@
   padding-block: 0.35rem;
 }
 
-[data-theme="brutal"] :is(.neon-button, .ghost-button, .nav-cta, .footer-cta):hover {
+[data-theme="brutal"] :is(.neon-button, .ghost-button, .nav-cta):hover {
   transform: none;
   translate: 2px 2px;
   box-shadow: 2px 2px 0 rgb(var(--c-ink)) !important;
 }
 
-[data-theme="brutal"] :is(.neon-button, .ghost-button, .nav-cta, .footer-cta):active {
+[data-theme="brutal"] :is(.neon-button, .ghost-button, .nav-cta):active {
   translate: 4px 4px;
   box-shadow: none !important;
 }
@@ -863,6 +883,966 @@
 [data-theme="brutal"] :focus-visible {
   outline: 3px solid rgb(var(--c-ink));
   outline-offset: 3px;
+}
+
+/* ─── Beacon: painted skies (components/BeaconScene.tsx), quiet cream type ─── */
+[data-theme="beacon"] :is(.grid-bg, .glow-sphere, .status-dot, .footer-watermark),
+[data-theme="beacon"] .noise-overlay::before {
+  display: none;
+}
+
+/* Full width, edge to edge. The header takes no space, so the sky starts at the very top */
+[data-theme="beacon"] .theme-page {
+  padding: 0;
+  background: rgb(var(--c-surface));
+}
+
+[data-theme="beacon"] .theme-shell {
+  max-width: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[data-theme="beacon"] :is(header, main section, .site-footer > .relative) {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+}
+
+[data-theme="beacon"] header {
+  height: 0;
+  margin-bottom: -1rem; /* its top padding */
+}
+
+/* One sky behind the hero and About. It sticks while they scroll past */
+[data-theme="beacon"] .opening {
+  position: relative;
+}
+
+.beacon-sky {
+  position: absolute;
+  inset: 0;
+}
+
+.beacon-view {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  /* Shows through if WebGL isn't available */
+  background: linear-gradient(#0e0d16 30%, rgb(var(--c-accent) / 0.3) 70%, rgb(var(--c-surface)));
+}
+
+.beacon-sky canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.beacon-pause {
+  position: absolute;
+  right: 1rem;
+  bottom: 1.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.625rem;
+  background: rgb(var(--c-paper) / 0.6);
+  color: rgb(var(--c-ink));
+  pointer-events: auto;
+}
+
+.beacon-pause:hover {
+  background: rgb(var(--c-paper));
+}
+
+/* Hero: text centred at the foot of the first screen. The section is taller than
+   the screen; its text stays in place while the camera moves (BeaconScene.tsx) */
+[data-theme="beacon"] #home {
+  height: 220vh;
+  pointer-events: none; /* lets clicks reach the pause button in the sky */
+}
+
+[data-theme="beacon"] #home > div {
+  position: sticky;
+  --shortest: 38rem;
+  /* On screens shorter than the text, scroll to its end before holding still */
+  top: min(0px, calc(100svh - var(--shortest)));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100vh;
+  height: 100svh;
+  min-height: var(--shortest);
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-block: 10rem 4.5rem;
+}
+
+@media (max-width: 359px) {
+  [data-theme="beacon"] #home > div {
+    --shortest: 40rem;
+    padding-bottom: 2rem;
+  }
+
+  [data-theme="beacon"] #home h1 {
+    font-size: 2rem;
+  }
+}
+
+[data-theme="beacon"] #home :is(a, button, h1, p) {
+  pointer-events: auto;
+}
+
+[data-theme="beacon"] #home > div > .grid > * {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+[data-theme="beacon"] #home .space-y-8 > * + * {
+  margin-top: 1.25rem;
+}
+
+[data-theme="beacon"] #home p {
+  margin-inline: auto;
+  color: rgb(var(--c-ink) / 0.88);
+  font-size: 1.0625rem;
+}
+
+[data-theme="beacon"] #home .flex-wrap {
+  justify-content: center;
+}
+
+/* Each headline line rises out of a clipped edge, one after another */
+[data-theme="beacon"] h1 > span {
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  animation: beacon-rise 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+[data-theme="beacon"] h1 > span:nth-child(2) { animation-delay: 0.12s; }
+[data-theme="beacon"] h1 > span:nth-child(3) { animation-delay: 0.24s; }
+
+@keyframes beacon-rise {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(70%); }
+  to { clip-path: inset(0 0 -10% 0); transform: none; }
+}
+
+[data-theme="beacon"] :is(h1, h2) {
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+[data-theme="beacon"] h1 {
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+}
+
+[data-theme="beacon"] h2 {
+  font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+}
+
+[data-theme="beacon"] h3 {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+[data-theme="beacon"] .text-lime-gradient {
+  margin: 0;
+  padding: 0;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  font-style: normal;
+  font-weight: inherit;
+}
+
+/* Section headings sit in the middle of the page */
+[data-theme="beacon"] :is(#services, #projects, #experience, #skills) .max-w-3xl {
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* Labels: small dark pills in the body font */
+[data-theme="beacon"] :is(.status-tag, .mono-label) {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[data-theme="beacon"] .status-tag {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgb(var(--c-ink) / 0.1);
+  border-radius: 0.5rem;
+  background: rgb(var(--c-paper) / 0.65);
+  color: rgb(var(--c-ink) / 0.9);
+}
+
+[data-theme="beacon"] .site-footer .status-tag,
+[data-theme="beacon"] .site-footer .mono-label {
+  color: rgb(var(--c-ink) / 0.75);
+}
+
+[data-theme="beacon"] :is(.text-white\/40, .text-white\/50, .text-white\/60) {
+  color: rgb(var(--c-ink) / 0.72);
+}
+
+/* Cards: near-black panels with a hairline */
+[data-theme="beacon"] :is(.glass-card, .glass-card-lg, .magic-card) {
+  border-color: rgb(var(--c-ink) / 0.1);
+  background: linear-gradient(rgb(28 25 30), rgb(18 16 20));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+[data-theme="beacon"] :is(.glass-card, .glass-card-lg, .magic-card):hover {
+  border-color: rgb(var(--c-ink) / 0.26);
+}
+
+[data-theme="beacon"] :is(input, textarea) {
+  border-color: rgb(var(--c-ink) / 0.4);
+  border-radius: 0.625rem;
+}
+
+/* The highlighted cards are cream, not accent */
+[data-theme="beacon"] :is(.rounded-card, .rounded-card-sm).bg-lime {
+  background: rgb(var(--c-ink));
+}
+
+[data-theme="beacon"] .bg-lime .mono-label {
+  color: rgb(var(--c-on-accent) / 0.7) !important; /* beats the labels' inline colour */
+}
+
+/* Buttons are cream; the accent is saved for light */
+[data-theme="beacon"] :is(.neon-button, .ghost-button, .nav-cta) {
+  border-radius: 0.625rem;
+}
+
+[data-theme="beacon"] .neon-button {
+  background: rgb(var(--c-ink));
+  color: rgb(var(--c-paper));
+  font-weight: 500;
+  box-shadow: none;
+}
+
+[data-theme="beacon"] :is(.neon-button, .ghost-button) {
+  padding: 0.85rem 1.5rem;
+}
+
+[data-theme="beacon"] .neon-button:hover {
+  transform: none;
+  background: rgb(255 255 255);
+}
+
+[data-theme="beacon"] .ghost-button {
+  background: rgb(var(--c-paper) / 0.6);
+  backdrop-filter: none;
+}
+
+[data-theme="beacon"] .ghost-button:hover {
+  background: rgb(var(--c-paper) / 0.9);
+}
+
+[data-theme="beacon"] :is(.site-nav, .theme-popover, .mobile-menu) {
+  border-radius: 0.875rem;
+}
+
+[data-theme="beacon"] .nav-pill {
+  border-color: transparent;
+  border-radius: 0.625rem;
+  background: rgb(24 20 24 / 0.82);
+  backdrop-filter: blur(12px);
+}
+
+[data-theme="beacon"] .nav-pill button {
+  color: rgb(var(--c-ink) / 0.85);
+}
+
+[data-theme="beacon"] :is(.nav-pill button, .mobile-menu button, .brand-mark) {
+  border-radius: 0.5rem;
+}
+
+[data-theme="beacon"] :is(.nav-pill, .mobile-menu) .is-active {
+  background: rgb(var(--c-ink) / 0.14);
+  color: rgb(var(--c-ink));
+}
+
+[data-theme="beacon"] .brand-mark {
+  background: rgb(var(--c-ink));
+  color: rgb(var(--c-paper));
+}
+
+/* No bar behind the nav, only its own pieces */
+[data-theme="beacon"] .site-nav {
+  border-color: transparent;
+  background: none;
+  transition: none; /* GSAP fades it */
+}
+
+/* Once scrolled, a soft fade keeps the page from showing through the gaps */
+[data-theme="beacon"] .site-nav[class*="bg-obsidian"]::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 7.5rem;
+  background: linear-gradient(rgb(var(--c-surface) / 0.92) 55%, rgb(var(--c-surface) / 0));
+  opacity: var(--nav-fade, 1); /* held at 0 during the opening (BeaconScene.tsx) */
+  pointer-events: none;
+}
+
+[data-theme="beacon"] .site-nav > div:first-child .mono-label {
+  display: none;
+}
+
+[data-theme="beacon"] .site-nav .border {
+  background: rgb(24 20 24 / 0.82);
+  backdrop-filter: none;
+}
+
+/* About: an app window inside the eclipse (components/AboutConsole.tsx) */
+[data-theme="beacon"] #about {
+  position: relative;
+  scroll-margin-top: 0;
+  pointer-events: none; /* as in the hero */
+}
+
+.console-section > * {
+  pointer-events: auto;
+}
+
+.console-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: max(18vh, 8rem) 1rem 40vh;
+}
+
+.console-section > h2 {
+  max-width: 13em;
+  margin: 0 0 2.75rem;
+  text-align: center;
+}
+
+.console {
+  width: min(100%, 62rem);
+  overflow: hidden;
+  border: 1px solid rgb(var(--c-ink) / 0.12);
+  border-radius: 0.875rem;
+  background: rgb(14 12 15);
+  box-shadow: 0 2.5rem 6rem rgb(0 0 0 / 0.6);
+}
+
+.console-chrome {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  background: rgb(27 24 29);
+}
+
+.console-lights {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.console-lights i {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: rgb(var(--c-ink) / 0.22);
+}
+
+.console-lights i:first-child {
+  background: rgb(var(--c-accent));
+}
+
+.console-address {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 2.5rem;
+  border-radius: 0.375rem;
+  background: rgb(var(--c-ink) / 0.07);
+  color: rgb(var(--c-ink) / 0.8);
+  font-size: 0.75rem;
+}
+
+.console-body {
+  padding: 1.5rem;
+}
+
+.console-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.console-tabs button {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  color: rgb(var(--c-ink) / 0.55);
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  letter-spacing: -0.03em;
+}
+
+.console-tabs button:hover,
+.console-tabs [aria-selected="true"] {
+  color: rgb(var(--c-ink));
+}
+
+/* As tall as the longest panel, so switching tabs doesn't move the page */
+.console-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-content: start;
+  gap: 0.75rem;
+  min-height: 22.5rem;
+}
+
+.console-card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 11rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  border: 1px solid rgb(var(--c-ink) / 0.07);
+  border-radius: 0.75rem;
+  background: linear-gradient(rgb(33 30 35), rgb(23 20 25));
+}
+
+.console-wide { grid-column: span 3; }
+.console-rest { grid-column: span 4; }
+.console-full { grid-column: 1 / -1; min-height: 0; }
+
+[data-theme="beacon"] .console-card h3 {
+  margin-bottom: 0.75rem;
+  color: rgb(var(--c-ink) / 0.9);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.console-figure {
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.console-figure small {
+  color: rgb(var(--c-ink) / 0.7);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+}
+
+.console-note {
+  margin-top: 0.4rem;
+  color: rgb(var(--c-ink) / 0.72);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.console-lead {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.console-bars {
+  display: flex;
+  flex: 1;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.console-bars li {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  height: 6rem;
+  color: rgb(var(--c-ink) / 0.72);
+  font-size: 0.75rem;
+}
+
+.console-bar {
+  border-top: 2px solid rgb(var(--c-accent));
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(rgb(var(--c-ink) / 0.22), rgb(var(--c-ink) / 0.06));
+}
+
+.console-sprints {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.console-sprints span {
+  flex: 1;
+  height: 0.4rem;
+  border-radius: 1rem;
+  background: rgb(var(--c-accent));
+}
+
+.console-compare {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.console-compare span {
+  height: 0.4rem;
+  border-radius: 1rem;
+  background: rgb(var(--c-ink) / 0.2);
+}
+
+.console-compare span:last-child {
+  background: rgb(var(--c-accent));
+}
+
+.console-text {
+  color: rgb(var(--c-ink) / 0.88);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.console-list li {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgb(var(--c-ink) / 0.12);
+  font-size: 0.9375rem;
+}
+
+.console-list li:last-child {
+  border-bottom: 0;
+}
+
+.console-impact {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.console-impact div {
+  display: flex;
+  flex-direction: column;
+}
+
+.console-impact dd {
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+.console-impact dt {
+  color: rgb(var(--c-ink) / 0.72);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 799px) {
+  .console-body {
+    padding: 1rem;
+  }
+
+  .console-card {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+
+  .console-impact {
+    margin-top: 0;
+  }
+
+  [data-theme="beacon"] #home {
+    height: 200vh;
+  }
+}
+
+/* No camera move, so no extra scrolling for it */
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="beacon"] #home {
+    height: 100vh;
+  }
+}
+
+/* Only the themes with a code look keep the "//" and "01 /" marks */
+[data-theme="beacon"] .code-mark,
+[data-theme="beacon"] :is(#projects, #services, #experience, #skills, #contact) .status-tag {
+  display: none;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  color: rgb(var(--c-ink) / 0.85);
+  font-size: 0.875rem;
+}
+
+@media (max-height: 699px), (prefers-reduced-motion: reduce) {
+  .scroll-cue {
+    display: none;
+  }
+}
+
+/* Projects: one large, lit from below like the opening, then a plain list (components/ProjectShowcase.tsx) */
+.project-lead {
+  padding: clamp(1.5rem, 5vw, 4rem);
+  border: 1px solid rgb(var(--c-ink) / 0.1);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(90% 80% at 50% 118%, rgb(var(--c-accent) / 0.55), rgb(var(--c-accent) / 0.14) 55%, transparent 78%),
+    linear-gradient(rgb(14 13 22), rgb(24 18 24));
+}
+
+[data-theme="beacon"] .project-lead h3 {
+  max-width: 11em;
+  margin-bottom: 1.25rem;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.project-text {
+  max-width: 60ch;
+  color: rgb(var(--c-ink) / 0.85);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.project-tech {
+  margin-top: 1rem;
+  color: rgb(var(--c-ink) / 0.72);
+  font-size: 0.9375rem;
+}
+
+/* The parts of the system, strung along a beam */
+.project-parts {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+  margin: clamp(2.5rem, 7vw, 5.5rem) 0 2rem;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.project-parts::before {
+  content: "";
+  position: absolute;
+  top: 0.3rem;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgb(var(--c-accent)), rgb(var(--c-ink)) 50%, rgb(var(--c-accent)));
+}
+
+.project-parts li {
+  position: relative;
+  padding-top: 1.6rem;
+}
+
+.project-parts li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: rgb(var(--c-ink));
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 1rem 3rem;
+  padding: 2.75rem 0;
+  border-bottom: 1px solid rgb(var(--c-ink) / 0.14);
+}
+
+.project-row:last-child {
+  border-bottom: 0;
+}
+
+[data-theme="beacon"] .project-row h3 {
+  max-width: 14em;
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.project-image {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-radius: 0.75rem;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--c-accent));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.project-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Services: two open columns */
+[data-theme="beacon"] #services .glass-card-lg {
+  padding: 2rem 0 0;
+  border: 0;
+  border-top: 1px solid rgb(var(--c-ink) / 0.2);
+  border-radius: 0;
+  background: none;
+}
+
+[data-theme="beacon"] #services .grid {
+  gap: 3rem;
+}
+
+[data-theme="beacon"] #services .glass-card-lg > .flex {
+  margin-bottom: 1.25rem;
+}
+
+[data-theme="beacon"] #services :is(.glass-card-lg p, .max-w-3xl) {
+  max-width: 54ch;
+}
+
+/* Skills: a table of contents rather than cards */
+[data-theme="beacon"] .magic-bento {
+  display: block;
+}
+
+[data-theme="beacon"] .magic-card {
+  border: 0;
+  border-bottom: 1px solid rgb(var(--c-ink) / 0.14);
+  border-radius: 0;
+  background: none;
+}
+
+[data-theme="beacon"] .skill-group {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: center;
+  gap: 1rem 3rem;
+  padding: 1.5rem 0;
+}
+
+[data-theme="beacon"] .skill-group h3 {
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+[data-theme="beacon"] .skill-group .mono-label {
+  display: none;
+}
+
+[data-theme="beacon"] .skill-group ul {
+  flex-flow: row wrap;
+  gap: 0.35rem 1.5rem;
+}
+
+[data-theme="beacon"] .skill-group li {
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  font-size: 1rem;
+}
+
+[data-theme="beacon"] .nav-cta[aria-current] {
+  outline: 2px solid rgb(var(--c-accent));
+  outline-offset: 2px;
+}
+
+@media (max-width: 799px) {
+  /* The beam turns upright */
+  .project-parts {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .project-parts::before {
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.28rem;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(rgb(var(--c-ink)), rgb(var(--c-accent)));
+  }
+
+  .project-parts li {
+    padding: 0 0 0 1.75rem;
+  }
+
+  .project-parts li::before {
+    top: 0.3rem;
+  }
+
+  .project-row,
+  [data-theme="beacon"] .skill-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The page ends as it began, with light on the horizon */
+[data-theme="beacon"] .site-footer {
+  background: radial-gradient(120% 75% at 50% 112%, rgb(var(--c-accent) / 0.5), transparent 70%), rgb(var(--c-surface));
+}
+
+[data-theme="beacon"] .site-footer .text-white\/50 {
+  color: rgb(var(--c-ink) / 0.9);
+}
+
+[data-theme="beacon"] :focus-visible {
+  outline: 2px solid rgb(var(--c-ink));
+  outline-offset: 3px;
+}
+
+/* Comfortable lines, and no single word left alone at the end */
+:is(main, footer) :is(p, li) {
+  text-wrap: pretty;
+}
+
+main h3 {
+  text-wrap: balance;
+}
+
+#experience :is(p, li li) {
+  max-width: 54ch; /* about 72 characters: most letters are narrower than a "0" */
+}
+
+/* ─── The tunnel: one long zoom from Projects to Contact (components/Tunnel.tsx) ───
+   Two sticky boxes hold a section still: the view at the top of the screen while
+   it comes forward, and the box around it at the foot while it flies past. The
+   next section overlaps it, so both happen at once and the page gets no longer. */
+.tunnel {
+  --screen: 100vh;
+}
+
+@supports (height: 100svh) {
+  .tunnel {
+    --screen: 100svh;
+  }
+}
+
+.tunnel-walls {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.tunnel > .tunnel-stop {
+  pointer-events: none; /* neighbours overlap; only the views take clicks */
+}
+
+.tunnel > .tunnel-stop:not(:last-child)::after,
+.tunnel .tunnel-hold::after {
+  content: "";
+  display: block;
+  height: var(--screen);
+}
+
+/* The entrance opens while the section above is still leaving */
+.tunnel > .tunnel-walls + .tunnel-stop .tunnel-hold::after {
+  height: calc(var(--screen) * 0.65);
+}
+
+.tunnel > .tunnel-stop ~ .tunnel-stop {
+  margin-top: calc(var(--screen) * -2);
+}
+
+.tunnel > .tunnel-stop:not(:last-child) .tunnel-hold {
+  position: sticky;
+  top: calc(var(--screen) - var(--hold-height, 300vh));
+}
+
+.tunnel .tunnel-view {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--screen);
+  pointer-events: auto;
+}
+
+@media (max-width: 1023px) {
+  .tunnel .tunnel-view {
+    padding-top: 2.5rem; /* clear of the menu */
+  }
+}
+
+@media print {
+  .tunnel .tunnel-view {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .tunnel > .tunnel-stop ~ .tunnel-stop {
+    margin-top: 0;
+  }
+
+  .tunnel > .tunnel-stop::after,
+  .tunnel .tunnel-hold::after,
+  .tunnel-walls {
+    display: none !important;
+  }
+}
+
+/* Skip link, for every theme: off screen until it gets keyboard focus */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 60;
+  padding: 0.75rem 1rem;
+  background: rgb(var(--c-ink));
+  color: rgb(var(--c-paper));
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+main:focus,
+[data-theme] main:focus-visible {
+  outline: 0;
+}
+
+@media print {
+  .beacon-sky {
+    display: none !important;
+  }
+
+  /* Sections that have not scrolled into view yet are still faded out */
+  main [style*="opacity"] {
+    opacity: 1 !important;
+  }
 }
 
 /* Theme ripple: use-theme.ts clips the new view to a growing circle, so turn

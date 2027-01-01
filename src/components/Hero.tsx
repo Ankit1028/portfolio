@@ -1,19 +1,20 @@
+import type { ComponentType } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Download } from "lucide-react";
 import { PROFILE } from "@/constants/profile.constants";
 import { HERO_HEADLINES } from "@/constants/hero.constants";
 import { HeroCodeCard } from "@/components/HeroCodeCard";
 import { HeroStickers } from "@/components/HeroStickers";
 import { HeroTerminal } from "@/components/HeroTerminal";
+import { Slashes } from "@/components/Slashes";
+import type { ThemeId } from "@/constants/themes.constants";
 import { useAppearance } from "@/hooks/use-theme";
+import { scrollToSection } from "@/lib/utils";
 
-/** What sits beside the headline in each theme */
-const HERO_CARDS = { glass: HeroCodeCard, cyber: HeroTerminal, brutal: HeroStickers };
+/** What sits beside the headline in each theme (Beacon fills the page behind it instead) */
+const HERO_CARDS: Record<ThemeId, ComponentType | null> = { glass: HeroCodeCard, cyber: HeroTerminal, brutal: HeroStickers, beacon: null };
 
 export const Hero = () => {
-  const scrollTo = (id: string) =>
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-
   const { theme } = useAppearance();
   const HeroCard = HERO_CARDS[theme];
 
@@ -29,7 +30,7 @@ export const Hero = () => {
         >
           <div className="status-tag">
             <span className="status-dot" />
-            // {PROFILE.role} / Web & Mobile
+            <Slashes /> {theme === "beacon" ? `${PROFILE.role} in ${PROFILE.location}` : `${PROFILE.role} / Web & Mobile`}
           </div>
 
           <h1 className="text-[3.25rem] sm:text-[5rem] lg:text-[7.5rem] leading-[0.95] lg:leading-[0.88] tracking-[-0.06em] font-light">
@@ -55,7 +56,7 @@ export const Hero = () => {
 
           <div className="flex flex-wrap gap-4 pt-2">
             <button
-              onClick={() => scrollTo("projects")}
+              onClick={() => scrollToSection("projects")}
               className="neon-button inline-flex items-center gap-2"
             >
               View Projects <ArrowUpRight className="w-4 h-4" aria-hidden />
@@ -72,15 +73,21 @@ export const Hero = () => {
           </div>
         </motion.div>
 
+        {theme === "beacon" && (
+          <span className="scroll-cue" aria-hidden>Scroll <ChevronDown className="w-4 h-4" /></span>
+        )}
+
         {/* Right — changes with the theme */}
-        <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.15 }}
-          className="col-span-12 lg:col-span-5 relative"
-        >
-          <HeroCard />
-        </motion.div>
+        {HeroCard && (
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.15 }}
+            className="col-span-12 lg:col-span-5 relative"
+          >
+            <HeroCard />
+          </motion.div>
+        )}
       </div>
     </div>
   );

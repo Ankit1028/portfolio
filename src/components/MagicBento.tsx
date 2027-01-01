@@ -9,8 +9,10 @@
  * - Styles live in src/index.css (.magic-bento / .magic-card).
  */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useAppearance } from "@/hooks/use-theme";
 
 const usePointerEffects = () => {
+  const { theme } = useAppearance();
   const query = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
   const [enabled, setEnabled] = useState(
     () => typeof window !== "undefined" && window.matchMedia(query).matches
@@ -21,7 +23,8 @@ const usePointerEffects = () => {
     mql.addEventListener("change", onChange);
     return () => mql.removeEventListener("change", onChange);
   }, []);
-  return enabled;
+  // Beacon has its own showpiece
+  return enabled && theme !== "beacon";
 };
 
 interface MagicBentoProps {

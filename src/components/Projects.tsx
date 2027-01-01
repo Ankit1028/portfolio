@@ -1,3 +1,6 @@
+import { Slashes } from "@/components/Slashes";
+import { ProjectShowcase } from "@/components/ProjectShowcase";
+import { useAppearance } from "@/hooks/use-theme";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/constants/projects.constants";
@@ -16,7 +19,7 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
           className="mono-label mb-3"
           style={accent ? { color: "rgb(var(--c-on-accent) / 0.6)" } : undefined}
         >
-          0{index + 1} / {project.category}
+          <span className="code-mark">0{index + 1} / </span>{project.category}
         </div>
         <h3 className={`text-2xl lg:text-3xl tracking-tight mb-3 ${accent ? "font-medium" : "font-light"}`}>
           {project.title}
@@ -82,6 +85,8 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
 };
 
 export const Projects = () => {
+  const { theme } = useAppearance();
+
   return (
     <div className="px-4 sm:px-8 py-24 lg:py-32 relative">
       <motion.div
@@ -92,19 +97,23 @@ export const Projects = () => {
         className="max-w-3xl mb-16"
       >
         <div className="status-tag mb-6">
-          <span className="status-dot" /> // Featured Work
+          <span className="status-dot" /> <Slashes /> Featured Work
         </div>
         <h2 className="text-5xl lg:text-7xl font-light tracking-[-0.05em] leading-[0.95]">
-          Projects that showcase my{" "}
-          <span className="italic text-lime-gradient">passion</span>.
+          Built for hospitals, payments{" "}
+          <span className="italic text-lime-gradient">and shops</span>.
         </h2>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {PROJECTS.map((p, i) => (
-          <ProjectCard key={p.title} project={p} index={i} />
-        ))}
-      </div>
+      {theme === "beacon" ? (
+        <ProjectShowcase />
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {PROJECTS.map((p, i) => (
+            <ProjectCard key={p.title} project={p} index={i} />
+          ))}
+        </div>
+      )}
     </div>
   );
 };

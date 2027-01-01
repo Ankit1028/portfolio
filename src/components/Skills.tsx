@@ -1,3 +1,4 @@
+import { Slashes } from "@/components/Slashes";
 import { motion } from "framer-motion";
 import { SKILL_CATEGORIES } from "@/constants/skills.constants";
 import { MagicBento, MagicBentoCard } from "@/components/MagicBento";
@@ -27,11 +28,11 @@ export const Skills = () => {
         className="max-w-3xl mb-16"
       >
         <div className="status-tag mb-6">
-          <span className="status-dot" /> // Toolkit
+          <span className="status-dot" /> <Slashes /> Toolkit
         </div>
         <h2 className="text-5xl lg:text-7xl font-light tracking-[-0.05em] leading-[0.95]">
-          Technologies I use to bring{" "}
-          <span className="italic text-lime-gradient">ideas</span> to life.
+          What I{" "}
+          <span className="italic text-lime-gradient">build</span> with.
         </h2>
       </motion.div>
 
@@ -49,10 +50,10 @@ export const Skills = () => {
               className={LAYOUT[i] ?? ""}
             >
               <MagicBentoCard>
-                <div className="p-6 lg:p-7 h-full flex flex-col justify-between gap-6">
+                <div className={`skill-group p-6 lg:p-7 h-full flex flex-col gap-6 ${tall ? "" : "justify-between"}`}>
                   <div>
                     <div className="mono-label mb-2">
-                      0{i + 1} / {cat.skills.length} tools
+                      <span className="code-mark">0{i + 1} / </span>{cat.skills.length} tools
                     </div>
                     <h3 className={`${tall || i === 0 ? "text-3xl" : "text-2xl"} font-medium tracking-tight`}>
                       {cat.category}

@@ -2,13 +2,15 @@
    themes under [data-theme="<id>"], colors under [data-color="<id>"].
    Keep the color hexes here in sync with those blocks. */
 
-export type ThemeId = "glass" | "cyber" | "brutal";
+export type ThemeId = "glass" | "cyber" | "brutal" | "beacon";
 export type ColorId = "lime" | "crimson" | "violet" | "ember" | "ocean" | "cobalt";
 
 export interface ThemeOption {
   id: ThemeId;
   /** Use the bright accent variants (false = the deeper ones, for accent-coloured text on light pages) */
   brightAccent: boolean;
+  /** Accent used until the visitor picks one (otherwise DEFAULT_COLOR). Also in index.html. */
+  defaultColor?: ColorId;
 }
 
 export interface ColorOption {
@@ -21,6 +23,7 @@ export interface ColorOption {
 
 /** The nav's switch button steps through these in order. */
 export const THEMES: ThemeOption[] = [
+  { id: "beacon", brightAccent: true, defaultColor: "ember" },
   { id: "glass", brightAccent: true },
   { id: "cyber", brightAccent: true },
   { id: "brutal", brightAccent: true },
@@ -35,7 +38,7 @@ export const COLORS: ColorOption[] = [
   { id: "cobalt", name: "Cobalt", dark: "#60a5fa", light: "#2540ff" },
 ];
 
-export const DEFAULT_THEME: ThemeId = "glass";
+export const DEFAULT_THEME: ThemeId = "beacon";
 export const DEFAULT_COLOR: ColorId = "lime";
 export const THEME_STORAGE_KEY = "portfolio-theme";
 export const COLOR_STORAGE_KEY = "portfolio-color";

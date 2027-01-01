@@ -15,6 +15,7 @@ export const HERO_HEADLINES: Record<ThemeId, HeadlinePart[][]> = {
     [{ text: "User: " }, { text: "Ankit", highlight: true }],
     [{ text: "Status: " }, { text: "shipping", highlight: true }],
   ],
+  beacon: [[{ text: "Ankit Maurya builds" }], [{ text: "web portals and" }], [{ text: "mobile apps" }]],
   brutal: [
     [{ text: "Ankit", highlight: true }, { text: " makes" }],
     [{ text: "apps that " }, { text: "ship", highlight: true }, { text: "." }],
