@@ -3,10 +3,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "@/constants/navigation.constants";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
-import { scrollToSection, sectionTop } from "@/lib/utils";
+import { scrollToSection, sectionInView } from "@/lib/utils";
+import { useAppearance } from "@/hooks/use-theme";
 import { PROFILE } from "@/constants/profile.constants";
 
+const SECTION_IDS = NAV_ITEMS.map(({ href }) => href.slice(1));
+
 export const Navigation = () => {
+  const { theme } = useAppearance();
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -18,12 +22,7 @@ export const Navigation = () => {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
-      const line = window.scrollY + window.innerHeight * 0.4;
-      const reached = NAV_ITEMS.filter(({ href }) => {
-        const section = document.querySelector<HTMLElement>(href);
-        return section && sectionTop(section) <= line;
-      });
-      setActive(reached.at(-1)?.href ?? "#home");
+      setActive(`#${sectionInView(SECTION_IDS) ?? "home"}`);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -65,7 +64,7 @@ export const Navigation = () => {
         {/* Logo */}
         <div className="flex items-center gap-3">
           <a href="#home" onClick={(e) => { e.preventDefault(); scrollTo("#home"); }} aria-label="Back to top" className="brand-mark w-11 h-11 rounded-xl bg-lime flex items-center justify-center font-bold text-on-accent text-lg">
-            <span>AM</span>
+            <span>{theme === "ink" ? PROFILE.name : "AM"}</span>
           </a>
           <span className="mono-label hidden sm:inline">Ankit / Portfolio</span>
         </div>

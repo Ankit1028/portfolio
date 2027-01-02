@@ -10,6 +10,10 @@ import {
   type ColorId,
   type ThemeId,
 } from "@/constants/themes.constants";
+import { NAV_ITEMS } from "@/constants/navigation.constants";
+import { sectionInView, sectionTop } from "@/lib/utils";
+
+const SECTION_IDS = NAV_ITEMS.map(({ href }) => href.slice(1));
 
 const read = <T extends string>(key: string, valid: readonly { id: T }[]): T | null => {
   try {
@@ -113,7 +117,13 @@ const commit = (change: Partial<typeof appearance>) => {
 const setTheme = (next: ThemeId, origin?: Element) => {
   if (appearance.theme === next) return;
   write(THEME_STORAGE_KEY, next);
-  ripple(() => commit({ theme: next, color: colorFor(next) }), origin);
+  ripple(() => {
+    // The looks differ in length, so stay with the section rather than the scroll position
+    const id = sectionInView(SECTION_IDS);
+    flushSync(() => commit({ theme: next, color: colorFor(next) }));
+    const section = id && id !== "home" ? document.getElementById(id) : null;
+    if (section) window.scrollTo({ top: sectionTop(section), behavior: "instant" });
+  }, origin);
 };
 
 const setColor = (next: ColorId, origin?: Element) => {

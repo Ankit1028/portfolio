@@ -11,8 +11,8 @@ import type { ThemeId } from "@/constants/themes.constants";
 import { useAppearance } from "@/hooks/use-theme";
 import { scrollToSection } from "@/lib/utils";
 
-/** What sits beside the headline in each theme (Beacon fills the page behind it instead) */
-const HERO_CARDS: Record<ThemeId, ComponentType | null> = { glass: HeroCodeCard, cyber: HeroTerminal, brutal: HeroStickers, beacon: null };
+/** What sits beside the headline in each theme (Beacon fills the page behind it instead, and Ink has its own page) */
+const HERO_CARDS: Record<ThemeId, ComponentType | null> = { glass: HeroCodeCard, cyber: HeroTerminal, brutal: HeroStickers, beacon: null, ink: null };
 
 export const Hero = () => {
   const { theme } = useAppearance();

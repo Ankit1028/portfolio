@@ -49,7 +49,20 @@ Hero and About share one sky, drawn by a WebGL shader (`src/lib/beacon-shaders.t
 
 ### The tunnel
 
-From Projects onwards the page is one long zoom: a ring opens into a tunnel, and each section comes forward out of it, stops to be read, and flies past (`src/components/Tunnel.tsx`, walls drawn by `src/lib/tunnel.ts`, styles under "The tunnel" in `src/index.css`). Add or reorder sections in `TUNNEL` in `src/pages/Index.tsx`. CSS `position: sticky` holds the sections still, and JavaScript only changes scale and opacity, which keeps it smooth. Avoid round `clip-path`s or animated blurs in there, because they drop frames. With reduced motion on, the sections simply follow each other.
+In the Beacon theme only, the page is one long zoom from Projects onwards: a ring opens into a tunnel, and each section comes forward out of it, stops to be read, and flies past (`src/components/Tunnel.tsx`, walls drawn by `src/lib/tunnel.ts`, styles under "The tunnel" in `src/index.css`). Add or reorder sections in `TUNNEL` in `src/pages/Index.tsx`. CSS `position: sticky` holds the sections still, and JavaScript only changes scale and opacity, which keeps it smooth. Avoid round `clip-path`s or animated blurs in there, because they drop frames. In the other themes, and with reduced motion on, the sections simply follow each other.
+
+### The Ink theme (switched off)
+
+To turn it on, uncomment its entry in `src/constants/themes.constants.ts` and add `"ink"` to the theme list in `index.html`.
+
+A page of its own (`src/components/ink/`), loaded only when this theme is picked. A fountain pen, drawn as SVG, writes "portfolio" and then one continuous line down the page as you scroll, and takes it back when you scroll up.
+
+- `src/lib/ink/nib.ts`: the word as a list of points, and the slanted nib that gives thick and thin strokes
+- `src/lib/ink/route.ts`: the pieces the pen works through (writing, lines, moves) and how much scroll each takes
+- `src/lib/ink/engine.ts`: what it writes in each section, the opening, the ink bottle and drawing on the hero
+- `src/constants/ink.constants.ts`: ink colors, the process steps, icons, and sketches for projects without a screenshot
+
+Everything else comes from the same constants as the other themes. With reduced motion on, the page is shown already written.
 
 ### Adding a theme or color
 

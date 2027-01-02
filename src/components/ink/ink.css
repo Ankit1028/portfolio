@@ -1,0 +1,205 @@
+/* The notebook look (InkPage.tsx). Loaded only with it; its colours and fonts are in src/index.css.
+   .is-live    the pen is writing: text waits for it. Removed for reduced motion, which shows everything.
+   .is-ready   the opening is over
+   .is-written set by the engine on whatever the pen has reached */
+
+.ink-page {
+  --ink: #1b2560;
+  --muted: #625d53;
+  --pen: 240px;
+  --pad: max(2.5rem, calc((100% - 1120px) / 2));
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  color: #16161a;
+  background-color: #f6f2e9;
+  background-image:
+    radial-gradient(circle, #d2c9b6 1px, transparent 1.4px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .22 -.03'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 26px 26px, 220px 220px;
+}
+
+.ink-page h1, .ink-page h2, .ink-page h3 { letter-spacing: 0; text-wrap: balance; }
+.ink-page svg.lucide { width: 1.05em; height: 1.05em; }
+.ink-page :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.ink-page main:focus { outline: none; }
+
+/* ── Nav ── */
+.ink-page header { z-index: 50; }
+.ink-page .site-nav { border-radius: 999px; padding-inline: 1.25rem 0.5rem; }
+.ink-page .site-nav.bg-obsidian\/95 { background: rgb(246 242 233 / 0.86); backdrop-filter: blur(12px); }
+.ink-page .brand-mark { width: auto; background: none; color: #16161a; font: italic 400 1.6rem/1 'Instrument Serif', serif; white-space: nowrap; }
+.ink-page .site-nav .mono-label { display: none; }
+.ink-page .nav-pill { background: none; border: 0; backdrop-filter: none; }
+.ink-page .nav-pill button { position: relative; color: #16161a; background: none; border-radius: 4px; }
+.ink-page .nav-pill button::after {
+  content: ""; position: absolute; inset: auto 1rem 0.3rem; height: 2px; border-radius: 2px;
+  background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ink-page .nav-pill button:hover::after, .ink-page .nav-pill .is-active::after { transform: scaleX(1); }
+.ink-page .nav-cta { background: #16161a; color: #fff; }
+.ink-page .nav-cta:hover { background: var(--ink); color: #fff; }
+
+/* ── Writing ── */
+.written-word { display: inline-block; white-space: nowrap; }
+.written-letter { display: inline-block; }
+.is-live .written-letter { opacity: 0; filter: blur(1.5px); transform: translateY(3px); transition: opacity 160ms, filter 160ms, transform 160ms; }
+.is-live .written-letter.is-written { opacity: 1; filter: none; transform: none; }
+.is-live .fades { opacity: 0; transform: translateY(14px); transition: opacity 500ms, transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.is-live .fades.is-written { opacity: 1; transform: none; }
+
+/* The nav and the rest of the hero wait for the opening */
+.is-live > header, .is-live .arrives { opacity: 0; transition: opacity 600ms, translate 600ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.is-live .arrives { translate: 0 12px; }
+.is-live.is-ready > header, .is-live > header:focus-within, .is-live.is-ready .arrives { opacity: 1; translate: none; }
+.is-ready .ink-hero h1 { transition-delay: 140ms; }
+.is-ready .ink-subline { transition-delay: 280ms; }
+.is-ready .ink-actions { transition-delay: 420ms; }
+.is-ready .ink-hint, .is-ready .ink-well { transition-delay: 560ms; }
+
+.ink-lines { position: absolute; inset: 0; z-index: 20; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
+.ink-lines path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Zero-sized boxes whose origin is the tip of the nib */
+.ink-pen, .ink-pen-shadow { position: absolute; top: 0; left: 0; width: 1px; height: 1px; z-index: 40; pointer-events: none; will-change: transform; }
+.ink-pen-shadow { z-index: 39; }
+.ink-page:not(.is-live) .ink-pen, .ink-page:not(.is-live) .ink-pen-shadow { display: none; }
+.ink-pen > div { width: 0; height: 0; }
+.ink-pen svg, .ink-pen-shadow svg { position: absolute; bottom: 0; left: 0; height: var(--pen); width: auto; max-width: none; transform: translateX(-50%) rotate(32deg); transform-origin: 50% 100%; }
+.ink-pen > div, .ink-pen-shadow { transform-origin: 0 0; }
+.ink-pen svg { bottom: auto; top: calc(-1 * var(--pen)); }
+.ink-pen-shadow svg { bottom: auto; top: calc(-1 * var(--pen)); filter: blur(5px); fill: #2a2110; }
+.ink-drop { position: absolute; top: 0; left: 0; z-index: 41; width: 7px; height: 10px; margin: 2px 0 0 -3.5px; border-radius: 60% 60% 50% 50% / 85% 85% 40% 40%; pointer-events: none; }
+
+/* ── Hero ── */
+.ink-hero {
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+  min-height: calc(100svh - 5.5rem); padding: 1rem 1.5rem 4.5rem; cursor: crosshair;
+}
+.ink-hero > * { position: relative; z-index: 1; }
+.ink-hero h1, .ink-hero p { cursor: auto; }
+.ink-doodle { position: absolute !important; inset: 0; z-index: 0 !important; width: 100%; height: 100%; }
+.ink-greeting { margin-top: auto; font: 600 2.25rem/1.2 'Caveat', cursive; rotate: -2deg; }
+.ink-word { width: min(880px, 92vw, 96svh); aspect-ratio: 760 / 300; }
+.ink-hero h1 { margin-top: 0.75rem; font: 400 clamp(1.9rem, 3.6vw, 3.1rem)/1.08 'Instrument Serif', serif; }
+.ink-hero h1 span { display: block; }
+.ink-subline { margin-top: 0.9rem; max-width: 34rem; font-size: 1.0625rem; line-height: 1.55; color: var(--muted); }
+.ink-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 1.4rem 0 auto; }
+.ink-hint { position: absolute !important; bottom: 1.25rem; font: 500 1.3rem/1.2 'Caveat', cursive; color: var(--muted); }
+.for-touch { display: none; }
+@media (pointer: coarse) { .for-touch { display: inline; } .for-mouse { display: none; } .ink-hero { cursor: auto; } }
+
+.ink-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 3rem; padding: 0.6rem 1.5rem; border-radius: 999px;
+  font-weight: 500; color: #fff; background: #16161a; border: 1.5px solid #16161a; transition: background-color 250ms, border-color 250ms, color 250ms;
+}
+.ink-button:hover { background: var(--ink); border-color: var(--ink); }
+.ink-button.is-ghost { color: #16161a; background: rgb(246 242 233 / 0.7); }
+.ink-button.is-ghost:hover { color: #fff; background: var(--ink); }
+.ink-button.is-large { min-height: 4rem; padding-inline: 2.2rem; font-size: 1.25rem; }
+
+.ink-well { position: absolute !important; right: clamp(0.75rem, 5vw, 5rem); bottom: 2.25rem; display: flex; align-items: flex-end; gap: 0.25rem; }
+.ink-bottle { display: block; width: 92px; rotate: 3deg; transition: rotate 300ms; cursor: pointer; border-radius: 12px; }
+.ink-bottle:hover { rotate: -2deg; }
+.ink-bottle svg { display: block; width: 100%; }
+.bottle-ink { fill: var(--ink); transition: fill 500ms; }
+.bottle-ring { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ink-dip-note { font: 600 1.35rem/1 'Caveat', cursive; color: var(--ink); rotate: -9deg; padding-bottom: 4.6rem; }
+.ink-clear { position: absolute !important; right: 1.5rem; bottom: 0.25rem; min-height: 2.75rem; padding: 0 0.75rem; font: 600 1.35rem/1 'Caveat', cursive; }
+
+/* ── Sections ── */
+.ink-section { position: relative; padding: 5rem var(--pad); scroll-margin-top: 2rem; }
+#about.ink-section { padding-top: 8rem; }
+.ink-kicker { margin-bottom: 0.9rem; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.ink-section h2 { max-width: 13em; font: 600 clamp(2.9rem, 6vw, 5rem)/1 'Caveat', cursive; color: var(--ink); }
+.ink-section h3 { font: 600 2.1rem/1.1 'Caveat', cursive; color: var(--ink); }
+.ink-section p, .ink-section li { line-height: 1.6; }
+.ink-column { max-width: 40rem; margin-top: 2.5rem; }
+.ink-text { font-size: 1.125rem; }
+.ink-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.75rem 0 2rem; }
+.ink-pills li { padding: 0.45rem 1rem; border: 1.5px solid rgb(22 22 26 / 0.25); border-radius: 1.4rem; font-size: 0.9375rem; line-height: 1.4; background: rgb(246 242 233 / 0.7); }
+
+.ink-steps { display: grid; gap: 5rem; margin-top: 5.5rem; }
+.ink-steps > li { display: grid; grid-template-columns: 110px 1fr 140px; align-items: center; gap: 1.5rem; width: 33rem; }
+.ink-steps > li:nth-child(even) { margin-left: auto; }
+.ink-number { display: grid; place-items: center; height: 110px; font: 400 4.5rem/1 'Instrument Serif', serif; }
+.ink-number b { font-weight: 400; }
+.ink-steps h3 { font-size: 2.6rem; }
+.ink-steps p { color: var(--muted); }
+.ink-drawing { width: 140px; height: 120px; }
+
+.ink-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5.5rem 3.5rem; margin-top: 6rem; }
+.ink-card { position: relative; display: block; height: 100%; padding: 0.9rem 0.9rem 1.4rem; background: #fffefa; box-shadow: 0 1px 2px rgb(58 47 26 / 0.18), 0 14px 30px -12px rgb(58 47 26 / 0.28); transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 350ms; }
+.ink-card-slot:nth-child(4n + 1) .ink-card { transform: rotate(-1.6deg); }
+.ink-card-slot:nth-child(4n + 2) .ink-card { transform: rotate(1.2deg); }
+.ink-card-slot:nth-child(4n + 3) .ink-card { transform: rotate(-0.6deg); }
+.ink-card-slot:nth-child(4n) .ink-card { transform: rotate(0.9deg); }
+.ink-card-slot .ink-card:hover { transform: translateY(-6px); box-shadow: 0 2px 4px rgb(58 47 26 / 0.16), 0 26px 44px -16px rgb(58 47 26 / 0.34); }
+.ink-tape { position: absolute; top: -0.85rem; left: 50%; width: 7rem; height: 1.7rem; margin-left: -3.5rem; rotate: -2deg; background: rgb(233 216 166 / 0.82); box-shadow: 0 1px 2px rgb(58 47 26 / 0.14); }
+.ink-card img, .ink-sketch { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; background: #ece5d3; }
+.ink-sketch path { fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ink-card h3 { margin: 1rem 0.4rem 0.4rem; }
+.ink-card p { margin-inline: 0.4rem; font-size: 0.9375rem; color: #55514a; }
+.ink-card .ink-tech { margin-top: 0.6rem; color: #16161a; }
+.ink-card-link { display: inline-flex; align-items: center; gap: 0.3rem; margin: 0.7rem 0.4rem 0; font-weight: 700; border-bottom: 2px solid var(--ink); }
+
+.ink-services { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 60rem; margin-top: 3.5rem; }
+.ink-services h3 { margin: 1.25rem 0 0.5rem; }
+
+.ink-jobs { display: grid; gap: 3.5rem; max-width: 46rem; margin-top: 4.5rem; }
+.ink-jobs > li { position: relative; padding-left: 4rem; }
+.ink-stop { position: absolute; top: 0.55rem; left: 0.5rem; width: 20px; height: 20px; }
+.ink-when { font-weight: 500; }
+.ink-jobs ul { margin-top: 0.75rem; display: grid; gap: 0.5rem; color: #45413a; }
+.ink-jobs ul li { padding-left: 1.1rem; position: relative; }
+.ink-jobs ul li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 0.55rem; height: 1.5px; background: currentColor; }
+
+.ink-skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5rem 3rem; margin-top: 4rem; }
+.ink-skills p { margin-top: 1.1rem; }
+
+.ink-contact { display: flex; flex-direction: column; align-items: center; text-align: center; padding-bottom: 7rem; }
+.ink-contact .ink-text { margin-top: 1.25rem; }
+.ink-sign-off { position: relative; margin-top: 5rem; }
+.ink-signature { position: absolute; left: calc(100% + 4.5rem); top: 50%; display: flex; align-items: center; gap: 1.5rem; translate: 0 -50%; }
+.ink-heart { width: 46px; height: 42px; }
+.ink-seal { width: 92px; height: 92px; flex: none; rotate: -11deg; filter: drop-shadow(0 3px 4px rgb(58 20 10 / 0.35)); }
+.ink-seal text { font: 400 30px 'Instrument Serif', serif; }
+.is-live .ink-seal { opacity: 0; transform: scale(1.3); transition: opacity 180ms, transform 420ms cubic-bezier(0.3, 1.7, 0.5, 1); }
+.is-live .ink-seal.is-written { opacity: 1; transform: none; }
+.ink-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 2rem; margin-top: 4.5rem; font: 600 1.7rem/1.2 'Caveat', cursive; color: var(--ink); }
+.ink-links a { display: inline-block; padding: 0.5rem 0; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+
+.ink-footer { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding: 1.5rem var(--pad) 2rem; color: var(--muted); font-size: 0.9375rem; }
+.ink-footer button { min-height: 2.75rem; }
+.ink-footer span { align-self: center; }
+
+@media (max-width: 1100px) {
+  .ink-page { --pen: 190px; }
+}
+
+@media (max-width: 760px) {
+  .ink-page { --pen: 150px; --pad: 1.75rem; }
+  .ink-page .brand-mark { font-size: 1.35rem; }
+  .ink-page .site-nav { padding-left: 0.75rem; }
+  .ink-hero { padding-inline: 1.25rem; padding-bottom: 9.5rem; }
+  .ink-hint { left: 1.25rem; width: calc(100% - 10.5rem); text-align: left; }
+  .ink-well { right: 0.75rem; bottom: 2.25rem; }
+  .ink-bottle { width: 76px; }
+  .ink-dip-note { padding-bottom: 3.8rem; }
+  .ink-section { padding-block: 4.5rem; }
+  .ink-steps { gap: 5rem; margin-top: 4.5rem; }
+  .ink-steps > li, .ink-steps > li:nth-child(even) { grid-template-columns: 1fr; width: auto; margin: 0; gap: 0.9rem; }
+  .ink-number { width: 110px; }
+  .ink-cards, .ink-services, .ink-skills { grid-template-columns: 1fr; }
+  .ink-cards { gap: 5rem; }
+  .ink-skills { gap: 2.5rem; }
+  .ink-jobs > li { padding-left: 2.25rem; }
+  .ink-stop { left: -0.4rem; }
+  .ink-signature { position: static; translate: none; justify-content: center; margin-top: 2.75rem; }
+  .ink-links { flex-direction: column; margin-top: 2.5rem; }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .ink-steps > li { width: 30rem; }
+  .ink-signature { left: calc(100% + 3rem); gap: 0.75rem; }
+}

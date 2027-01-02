@@ -2,7 +2,7 @@
    themes under [data-theme="<id>"], colors under [data-color="<id>"].
    Keep the color hexes here in sync with those blocks. */
 
-export type ThemeId = "glass" | "cyber" | "brutal" | "beacon";
+export type ThemeId = "glass" | "cyber" | "brutal" | "beacon" | "ink";
 export type ColorId = "lime" | "crimson" | "violet" | "ember" | "ocean" | "cobalt";
 
 export interface ThemeOption {
@@ -27,6 +27,8 @@ export const THEMES: ThemeOption[] = [
   { id: "glass", brightAccent: true },
   { id: "cyber", brightAccent: true },
   { id: "brutal", brightAccent: true },
+  // Switched off for now. To bring it back, uncomment this and add "ink" to the theme list in index.html
+  // { id: "ink", brightAccent: false, defaultColor: "cobalt" },
 ];
 
 export const COLORS: ColorOption[] = [

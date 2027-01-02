@@ -5,7 +5,7 @@ import { Palette, Shapes } from "lucide-react";
 import { useAppearance } from "@/hooks/use-theme";
 
 const ICON_BUTTON =
-  "h-11 min-w-11 inline-flex items-center justify-center gap-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-glass text-white/80 hover:text-lime hover:border-lime/40 transition-colors";
+  "h-11 min-w-11 inline-flex items-center justify-center rounded-full bg-white/5 border border-white/10 backdrop-blur-glass text-white/80 hover:text-lime hover:border-lime/40 transition-colors";
 
 /** Two nav buttons: one steps to the next theme (style), one opens the accent color picker. */
 export const ThemeSwitcher = () => {
@@ -39,13 +39,13 @@ export const ThemeSwitcher = () => {
         onClick={(e) => setTheme(nextTheme.id, e.currentTarget)}
         aria-label={`Change look (${themeIndex + 1} of ${themes.length})`}
         title="Change look"
-        className={`${ICON_BUTTON} xl:px-4`}
+        className={ICON_BUTTON}
       >
         <Shapes className="w-5 h-5" aria-hidden />
-        <span className="hidden xl:inline text-sm font-medium">Change look</span>
       </button>
 
-      <button
+      {/* The notebook look has an ink bottle instead */}
+      {theme !== "ink" && <button
         onClick={() => setOpen((o) => !o)}
         aria-label="Change accent color"
         title="Change color"
@@ -54,10 +54,10 @@ export const ThemeSwitcher = () => {
         className={ICON_BUTTON}
       >
         <Palette className="w-5 h-5" aria-hidden />
-      </button>
+      </button>}
 
       <AnimatePresence>
-        {open && (
+        {open && theme !== "ink" && (
           <motion.div
             role="dialog"
             aria-label="Accent color"

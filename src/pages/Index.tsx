@@ -13,8 +13,10 @@ import { useAppearance } from "@/hooks/use-theme";
 
 // Loaded only when the theme is in use, as it brings GSAP with it
 const BeaconScene = lazy(() => import("@/components/BeaconScene"));
+// A page of its own: a pen writes it as the visitor scrolls
+const InkPage = lazy(() => import("@/components/ink/InkPage"));
 
-/** From here on the page is one long zoom */
+/** In the Beacon theme, the page is one long zoom from here on */
 const TUNNEL = [
   { id: "projects", label: "Projects", content: <Projects /> },
   { id: "services", label: "Services", content: <Services /> },
@@ -25,6 +27,7 @@ const TUNNEL = [
 
 const Index = () => {
   const { theme } = useAppearance();
+  if (theme === "ink") return <Suspense fallback={<div className="min-h-screen bg-black" />}><InkPage /></Suspense>;
 
   return (
     <div className="theme-page min-h-screen bg-black p-2 sm:p-4">
@@ -50,7 +53,7 @@ const Index = () => {
               <section id="home" aria-label="Introduction" className="scroll-mt-24"><Hero /></section>
               <section id="about" aria-label="About" className="scroll-mt-24"><About /></section>
             </div>
-            <Tunnel sections={TUNNEL} />
+            <Tunnel active={theme === "beacon"} sections={TUNNEL} />
           </main>
           <Footer />
         </div>

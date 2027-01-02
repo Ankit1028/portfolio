@@ -112,6 +112,20 @@
     color-scheme: dark;
   }
 
+  /* Ink: warm notebook paper. The page is components/ink, with its own styles
+     and its ink chosen at the bottle rather than by the accent color. */
+  [data-theme="ink"] {
+    --c-paper: 246 242 233;
+    --c-surface: 246 242 233;
+    --c-ink: 22 22 26;
+    --c-accent: 27 37 96;
+    --c-accent-2: 27 37 96;
+    --c-on-accent: 255 255 255;
+    --font-body: 'Satoshi', 'Host Grotesk';
+    --font-display: 'Instrument Serif';
+    color-scheme: light;
+  }
+
   :root {
     --radius: 2.5rem;
     /* Per-theme radii (Tailwind rounded-card / -card-sm / -shell / -t-footer) */

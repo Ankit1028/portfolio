@@ -17,6 +17,15 @@ export const sectionTop = (section: HTMLElement) => {
   return section.getBoundingClientRect().top + window.scrollY + passage - margin;
 };
 
+/** The last section whose start has passed `level` (0 to 1) of the way down the window */
+export const sectionInView = (ids: string[], level = 0.4) => {
+  const line = window.scrollY + window.innerHeight * level;
+  return ids.filter((id) => {
+    const section = document.getElementById(id);
+    return section && sectionTop(section) <= line;
+  }).at(-1);
+};
+
 /** Smooth-scrolls to a section, or jumps when the OS asks for reduced motion */
 export const scrollToSection = (id: string) => {
   const section = document.getElementById(id);

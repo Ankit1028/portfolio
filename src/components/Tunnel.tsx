@@ -3,6 +3,8 @@ import { useReducedMotion } from "framer-motion";
 import { createTunnel } from "@/lib/tunnel";
 
 interface TunnelProps {
+  /** Off, the sections simply follow each other */
+  active: boolean;
   sections: { id: string; label: string; content: ReactNode }[];
 }
 
@@ -36,15 +38,15 @@ interface Stop {
  *
  * With reduced motion on, there is no tunnel and the sections follow each other.
  */
-export const Tunnel = ({ sections }: TunnelProps) => {
-  const reducedMotion = useReducedMotion();
+export const Tunnel = ({ active, sections }: TunnelProps) => {
+  const isOpen = !useReducedMotion() && active;
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
     const canvas = canvasRef.current;
-    if (reducedMotion || !root || !canvas) return;
+    if (!isOpen || !root || !canvas) return;
     const tunnel = createTunnel(canvas, DEPTH);
 
     const tracks = Array.from(root.querySelectorAll<HTMLElement>(":scope > .tunnel-stop"));
@@ -163,11 +165,11 @@ export const Tunnel = ({ sections }: TunnelProps) => {
       root.removeEventListener("focusin", onFocus);
       stops.forEach(({ view }) => view.removeAttribute("style"));
     };
-  }, [reducedMotion]);
+  }, [isOpen]);
 
   return (
-    <div ref={rootRef} className={reducedMotion ? undefined : "tunnel"}>
-      {!reducedMotion && <canvas ref={canvasRef} className="tunnel-walls" aria-hidden />}
+    <div ref={rootRef} className={isOpen ? "tunnel" : undefined}>
+      {isOpen && <canvas ref={canvasRef} className="tunnel-walls" aria-hidden />}
       {sections.map(({ id, label, content }) => (
         <section key={id} id={id} aria-label={label} className="tunnel-stop scroll-mt-24">
           <div className="tunnel-hold">
